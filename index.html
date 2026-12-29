@@ -4,67 +4,308 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>おばけ研究所 〜今月のシフト〜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Old+Mincho:wght@700;900&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;background:#14101c;color:#f3ead8;font-family:serif}
-  .frame{max-width:760px;margin:24px auto;padding:28px 20px 36px;border:10px solid #8a6d3b;outline:3px solid #d9b96a;background:#241a33;box-shadow:0 20px 60px #000}
-  h1{text-align:center;margin:0;font-size:34px;letter-spacing:.12em}
-  .sub{text-align:center;margin:6px 0 22px;color:#d9c9a3}
-  .sisters{display:flex;justify-content:center;gap:18px;margin-bottom:24px;flex-wrap:wrap}
-  .sister{width:120px;text-align:center}
-  .portrait{height:150px;border:4px solid #999;background:#312545;display:flex;align-items:center;justify-content:center;font-size:44px}
-  .sister:nth-child(1) .portrait{border-color:#e8a2c0}
-  .sister:nth-child(2) .portrait{border-color:#9fd8c9}
-  .sister:nth-child(3) .portrait{border-color:#b7a6e8}
-  .name{margin-top:8px;font-size:18px}
-  .cal{background:#f3ead8;color:#2b2118;padding:16px}
-  .cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-  button{font:inherit;cursor:pointer}
-  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-  .dow{text-align:center;font-weight:bold;padding:6px 0}
-  .day{min-height:72px;border:1px solid #c9b995;background:#fff8ea;padding:6px;text-align:left}
-  .day.today{outline:3px solid #8a6d3b}
-  .ev{display:block;font-size:12px;margin-top:4px;background:#e8dcc0;border-radius:4px;padding:2px 4px}
-  dialog{border:6px solid #8a6d3b;background:#fff8ea;color:#2b2118;padding:20px;max-width:90vw}
-  label{display:block;margin:10px 0}
-  input,select,textarea{width:100%;font:inherit;padding:8px;box-sizing:border-box}
+:root{
+  --gold:#c9a227; --gold-l:#eed688; --gold-d:#7a5c14;
+  --ink:#2b2118; --parchment:#f4ead2; --parchment2:#eadfc2;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;
+  color:#f3ead8; min-height:100vh;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -5%, rgba(238,214,136,.20), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 50% 115%, rgba(90,60,140,.35), transparent 65%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 2px, transparent 2px 64px),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 2px, transparent 2px 64px),
+    linear-gradient(180deg,#241733 0%,#1a1128 45%,#120b1e 100%);
+  padding:26px 12px 60px;
+}
+body::before,body::after{
+  content:""; position:fixed; top:0; bottom:0; width:70px; pointer-events:none; z-index:0;
+  background:repeating-linear-gradient(90deg, rgba(0,0,0,.55) 0 10px, rgba(70,20,40,.35) 10px 22px, rgba(0,0,0,.55) 22px 34px);
+}
+body::before{left:0; box-shadow:inset -30px 0 40px rgba(0,0,0,.7)}
+body::after{right:0; box-shadow:inset 30px 0 40px rgba(0,0,0,.7)}
+@media(max-width:640px){body::before,body::after{width:22px}}
+
+/* ===== 金縁の額縁 ===== */
+.frame{
+  position:relative; z-index:1; max-width:820px; margin:0 auto;
+  padding:14px;
+  background:linear-gradient(145deg,#8a6d3b,#d9b96a 18%,#7a5c14 38%,#e8cf8a 55%,#8a6d3b 75%,#5e470e);
+  border-radius:6px;
+  box-shadow:0 30px 80px rgba(0,0,0,.85), 0 6px 24px rgba(0,0,0,.7), inset 0 0 0 2px rgba(60,42,6,.8);
+}
+.frame-inner{
+  border:3px solid #4a380c; outline:2px solid rgba(238,214,136,.65); outline-offset:-9px;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(238,214,136,.14), transparent 60%),
+    linear-gradient(180deg,#2e1f45,#211537 55%,#1a1029);
+  padding:34px 22px 30px; position:relative;
+}
+.corner{position:absolute; font-size:30px; color:var(--gold-l); text-shadow:0 0 12px rgba(238,214,136,.55); line-height:1; pointer-events:none}
+.corner.tl{top:8px;left:12px}.corner.tr{top:8px;right:12px;transform:scaleX(-1)}
+.corner.bl{bottom:8px;left:12px;transform:scaleY(-1)}.corner.br{bottom:8px;right:12px;transform:scale(-1)}
+
+h1{
+  margin:0; text-align:center; font-family:"Zen Old Mincho",serif; font-weight:900;
+  font-size:clamp(30px,7vw,46px); letter-spacing:.14em; text-indent:.14em;
+  background:linear-gradient(180deg,#fff6d8,#eed688 45%,#b98c1e 80%,#f4e2a0);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.65));
+}
+.sub{text-align:center; margin:8px 0 4px; font-size:clamp(14px,3.6vw,18px); letter-spacing:.32em; text-indent:.32em; color:#e6d5a8}
+.ornament{text-align:center; color:var(--gold); letter-spacing:.6em; text-indent:.6em; margin:10px 0 22px; font-size:14px}
+
+/* ===== 三姉妹 ===== */
+.sisters{display:flex; justify-content:center; gap:clamp(10px,4vw,34px); margin:0 0 28px; flex-wrap:wrap}
+.sister{width:clamp(92px,26vw,150px); text-align:center; background:none; border:none; cursor:pointer; font:inherit; padding:0; transition:transform .25s}
+.sister:active{transform:scale(.97)}
+.portrait{
+  position:relative; aspect-ratio:3/4.1; overflow:hidden; border-radius:50% 50% 8px 8px / 34% 34% 8px 8px;
+  border:4px solid var(--c,#999);
+  box-shadow:0 0 0 2px rgba(0,0,0,.55), 0 0 22px color-mix(in srgb, var(--c,#999) 55%, transparent), inset 0 -30px 40px rgba(0,0,0,.45);
+  background:
+    radial-gradient(ellipse 75% 45% at 50% 18%, color-mix(in srgb, var(--c,#999) 38%, transparent), transparent 70%),
+    linear-gradient(180deg,#3a2a58,#241740 70%,#180f2c);
+  display:flex; align-items:flex-end; justify-content:center;
+}
+.portrait img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top center}
+.portrait svg{width:72%; height:auto; margin-bottom:6%; filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+.plate{
+  margin:12px auto 0; display:inline-block; padding:5px 16px 6px; white-space:nowrap;
+  font-size:clamp(15px,4vw,19px); font-weight:700; letter-spacing:.08em; color:#fff6d8;
+  background:linear-gradient(180deg,#4a380c,#2e2206); border:1.5px solid var(--gold);
+  border-radius:3px; box-shadow:0 4px 12px rgba(0,0,0,.6), inset 0 1px 0 rgba(238,214,136,.5);
+}
+.role{display:block; margin-top:5px; font-size:11px; letter-spacing:.4em; text-indent:.4em; color:#cbbd93}
+
+/* ===== 羊皮紙カレンダー ===== */
+.cal{
+  color:var(--ink); border-radius:4px; padding:20px clamp(10px,3vw,24px) 24px; position:relative;
+  background:
+    radial-gradient(ellipse 60% 40% at 15% 10%, rgba(160,120,60,.20), transparent 60%),
+    radial-gradient(ellipse 50% 35% at 88% 90%, rgba(160,120,60,.22), transparent 60%),
+    radial-gradient(ellipse 35% 25% at 70% 15%, rgba(120,85,40,.14), transparent 60%),
+    linear-gradient(180deg,var(--parchment),var(--parchment2));
+  box-shadow:inset 0 0 60px rgba(122,92,20,.35), 0 10px 30px rgba(0,0,0,.55);
+  border:1px solid #b39b5e;
+}
+.cal-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px}
+.cal-head .month{font-family:"Zen Old Mincho",serif; font-weight:900; font-size:clamp(20px,5.4vw,27px); letter-spacing:.12em}
+.navbtn{
+  font:inherit; font-weight:700; cursor:pointer; color:#f3ead8; padding:8px 14px; border-radius:999px;
+  background:linear-gradient(180deg,#4a380c,#2e2206); border:1.5px solid var(--gold);
+  box-shadow:0 4px 10px rgba(0,0,0,.4); transition:transform .15s;
+}
+.navbtn:active{transform:scale(.94)}
+.grid{display:grid; grid-template-columns:repeat(7,1fr); gap:5px}
+.dow{text-align:center; font-weight:800; padding:6px 0 8px; font-size:14px; letter-spacing:.2em; text-indent:.2em; border-bottom:2px solid rgba(122,92,20,.45)}
+.dow.sun{color:#a02c2c}.dow.sat{color:#2c4a8a}
+.day{
+  font:inherit; text-align:left; cursor:pointer; min-height:clamp(64px,15vw,96px);
+  border:1px solid rgba(150,120,65,.55); border-radius:5px; padding:5px 6px;
+  background:rgba(255,250,236,.65); color:var(--ink); position:relative; overflow:hidden;
+  transition:transform .15s, box-shadow .15s;
+}
+.day:hover{box-shadow:0 4px 14px rgba(122,92,20,.35)}
+.day:active{transform:scale(.96)}
+.day .num{font-weight:800; font-size:15px}
+.day.sun .num{color:#a02c2c}.day.sat .num{color:#2c4a8a}
+.day.today{background:linear-gradient(180deg,#fff3cf,#f7e3ac); box-shadow:inset 0 0 0 2px var(--gold)}
+.today-badge{
+  position:absolute; top:4px; right:4px; font-size:10px; font-weight:800; color:#fff6d8;
+  background:linear-gradient(180deg,#a02c2c,#7c1d1d); border-radius:999px; padding:2px 7px; white-space:nowrap;
+}
+.ev{
+  display:flex; align-items:center; gap:4px; font-size:11px; line-height:1.35; margin-top:4px;
+  background:rgba(255,255,255,.75); border:1px solid rgba(150,120,65,.5); border-radius:4px; padding:2px 5px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.ev .dot{flex:none; width:8px; height:8px; border-radius:50%; box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.ev .t{overflow:hidden; text-overflow:ellipsis}
+.more{font-size:11px; color:#7a5c14; font-weight:700; margin-top:3px}
+.empty{border:none; background:transparent; cursor:default}
+
+/* ===== これからの予定 ===== */
+.upcoming{margin-top:26px}
+.upcoming h2{
+  margin:0 0 14px; text-align:center; font-family:"Zen Old Mincho",serif; font-size:20px;
+  letter-spacing:.3em; text-indent:.3em; color:#eed688; font-weight:900;
+}
+.up-list{display:flex; flex-direction:column; gap:10px}
+.up-item{
+  display:flex; gap:14px; align-items:center; text-align:left; width:100%; font:inherit; cursor:pointer;
+  color:var(--ink); border:1px solid #b39b5e; border-radius:6px; padding:12px 16px;
+  background:linear-gradient(180deg,#f8f0da,#eee0bd); box-shadow:0 6px 16px rgba(0,0,0,.45);
+  transition:transform .15s;
+}
+.up-item:active{transform:scale(.985)}
+.up-date{flex:none; text-align:center; min-width:58px; border-right:1.5px solid rgba(122,92,20,.45); padding-right:14px}
+.up-date .d{font-family:"Zen Old Mincho",serif; font-weight:900; font-size:24px; line-height:1.1}
+.up-date .m{font-size:12px; letter-spacing:.15em; color:#7a5c14; font-weight:700}
+.up-body{flex:1; min-width:0}
+.up-title{font-weight:800; font-size:16px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.up-meta{font-size:12.5px; color:#6b5836; margin-top:3px; display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.kind{font-size:11px; font-weight:800; color:#fff6d8; background:#5e470e; border-radius:999px; padding:2px 9px}
+.who-dots{display:inline-flex; gap:3px}
+.who-dots i{width:10px;height:10px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+.up-empty{text-align:center; color:#cbbd93; padding:18px 0 6px; letter-spacing:.1em}
+.foot{text-align:center; margin-top:24px; font-size:12px; color:#9c8c66; letter-spacing:.15em}
+
+/* ===== シート / ダイアログ ===== */
+dialog{
+  border:none; padding:0; background:transparent; max-width:min(94vw,520px); width:100%;
+}
+dialog::backdrop{background:rgba(8,4,16,.72); backdrop-filter:blur(3px)}
+.sheet{
+  color:var(--ink); border-radius:10px; padding:24px 22px 22px; max-height:88vh; overflow:auto;
+  background:linear-gradient(180deg,#f8f0da,#eee0bd);
+  border:3px solid var(--gold); outline:1.5px solid #4a380c; outline-offset:-8px;
+  box-shadow:0 30px 70px rgba(0,0,0,.8);
+  animation:rise .32s cubic-bezier(.2,.9,.25,1.15);
+}
+@keyframes rise{from{transform:translateY(46px);opacity:0}to{transform:none;opacity:1}}
+.sheet h2{margin:0 0 4px; font-family:"Zen Old Mincho",serif; font-weight:900; font-size:21px; letter-spacing:.06em}
+.sheet .note{font-size:12.5px; color:#6b5836; margin:0 0 14px}
+.day-events{display:flex; flex-direction:column; gap:8px; margin-bottom:16px}
+.day-ev{
+  display:flex; gap:10px; align-items:center; width:100%; text-align:left; font:inherit; cursor:pointer;
+  background:rgba(255,252,244,.85); border:1px solid rgba(150,120,65,.6); border-radius:6px; padding:10px 12px;
+}
+.day-ev .grow{flex:1; min-width:0}
+.day-ev .tt{font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.day-ev .mm{font-size:12px; color:#6b5836; margin-top:2px}
+label.f{display:block; margin:12px 0 0; font-weight:700; font-size:13.5px; letter-spacing:.06em}
+label.f input,label.f select,label.f textarea{
+  display:block; width:100%; margin-top:5px; font:inherit; font-weight:500; padding:10px 12px;
+  border:1.5px solid rgba(150,120,65,.7); border-radius:6px; background:#fffdf6; color:var(--ink);
+}
+label.f textarea{min-height:64px; resize:vertical}
+.who-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:6px}
+.who-chip{
+  font:inherit; font-weight:700; cursor:pointer; padding:8px 14px; border-radius:999px;
+  border:2px solid var(--c,#999); background:rgba(255,255,255,.6); color:var(--ink); opacity:.45;
+  transition:opacity .15s, transform .15s;
+}
+.who-chip.on{opacity:1; background:color-mix(in srgb, var(--c,#999) 26%, #fffdf6); box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.who-chip:active{transform:scale(.95)}
+.btn-row{display:flex; gap:10px; margin-top:20px; flex-wrap:wrap}
+.btn{
+  font:inherit; font-weight:800; cursor:pointer; padding:12px 20px; border-radius:999px; letter-spacing:.08em;
+  border:1.5px solid var(--gold); transition:transform .15s;
+}
+.btn:active{transform:scale(.95)}
+.btn.primary{flex:1; color:#fff6d8; background:linear-gradient(180deg,#6b5210,#423106); box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.btn.ghost{background:rgba(255,255,255,.55); color:var(--ink)}
+.btn.danger{background:linear-gradient(180deg,#a02c2c,#7c1d1d); color:#fff; border-color:#7c1d1d}
+.color-row{display:flex; gap:10px; align-items:center; margin-top:6px}
+.color-row input[type=color]{width:56px; height:42px; border:1.5px solid rgba(150,120,65,.7); border-radius:8px; background:#fffdf6; padding:3px; cursor:pointer}
+.preview-portrait{width:110px; margin:6px auto 2px}
+.err{color:#a02c2c; font-weight:700; font-size:13px; min-height:18px; margin-top:10px}
 </style>
 </head>
 <body>
 <main class="frame">
-  <h1>おばけ研究所</h1>
-  <div class="sub">〜今月のシフト〜</div>
-  <section class="sisters">
-    <div class="sister"><div class="portrait">👻</div><div class="name">槝シノノ</div></div>
-    <div class="sister"><div class="portrait">👻</div><div class="name">槝ロロイ</div></div>
-    <div class="sister"><div class="portrait">👻</div><div class="name">槝ククル</div></div>
-  </section>
-  <section class="cal">
-    <div class="cal-head">
-      <button id="prev">← 前月</button>
-      <strong id="month"></strong>
-      <button id="next">次月 →</button>
-    </div>
-    <div class="grid" id="grid"></div>
-  </section>
+  <div class="frame-inner">
+    <span class="corner tl">❦</span><span class="corner tr">❦</span>
+    <span class="corner bl">❦</span><span class="corner br">❦</span>
+
+    <h1>おばけ研究所</h1>
+    <div class="sub">〜今月のシフト〜</div>
+    <div class="ornament">✦ ✦ ✦</div>
+
+    <section class="sisters" id="sisters"></section>
+
+    <section class="cal">
+      <div class="cal-head">
+        <button class="navbtn" id="prev" type="button">← 前月</button>
+        <div class="month" id="month"></div>
+        <button class="navbtn" id="next" type="button">次月 →</button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="upcoming">
+      <h2>これからの予定</h2>
+      <div class="up-list" id="upList"></div>
+    </section>
+
+    <div class="foot">日付をタップすると予定を入れられます ／ 立ち絵をタップすると名前・色・画像を変えられます</div>
+  </div>
 </main>
-<dialog id="dlg">
-  <form method="dialog" id="form">
-    <h2 id="dlgDate"></h2>
-    <label>予定 <input id="title" required></label>
-    <label>出る人
-      <select id="who">
-        <option>槝シノノ</option><option>槝ロロイ</option><option>槝ククル</option><option>全員</option>
-      </select>
-    </label>
-    <label>時刻 <input id="time" type="time"></label>
-    <label>メモ <textarea id="memo"></textarea></label>
-    <button value="cancel">閉じる</button>
-    <button id="save" value="default">保存</button>
-  </form>
+
+<!-- 日付シート -->
+<dialog id="dayDlg">
+  <div class="sheet">
+    <h2 id="dayTitle"></h2>
+    <p class="note" id="dayNote"></p>
+    <div class="day-events" id="dayEvents"></div>
+    <form id="evForm">
+      <label class="f">予定のタイトル
+        <input id="fTitle" required maxlength="80" placeholder="例：ホラーゲーム実況">
+      </label>
+      <label class="f">種類
+        <select id="fKind">
+          <option>配信</option><option>撮影</option><option>打ち合わせ</option>
+          <option>作業</option><option>お休み</option><option>その他</option>
+        </select>
+      </label>
+      <label class="f">時刻
+        <input id="fTime" type="time">
+      </label>
+      <label class="f">出る人</label>
+      <div class="who-row" id="whoRow"></div>
+      <label class="f">メモ
+        <textarea id="fMemo" maxlength="500" placeholder="持ち物、集合場所など"></textarea>
+      </label>
+      <div class="err" id="evErr"></div>
+      <div class="btn-row">
+        <button class="btn ghost" type="button" id="evCancel">閉じる</button>
+        <button class="btn danger" type="button" id="evDelete" hidden>削除</button>
+        <button class="btn primary" type="submit" id="evSave">保存する</button>
+      </div>
+    </form>
+  </div>
 </dialog>
+
+<!-- 立ち絵シート -->
+<dialog id="memberDlg">
+  <div class="sheet">
+    <h2 id="memberTitle">立ち絵の設定</h2>
+    <p class="note">名前・縁どりの色・立ち絵画像を変えられます。変更は全員の画面に反映されます。</p>
+    <div class="preview-portrait"><div class="portrait" id="memberPreview"></div></div>
+    <form id="memberForm">
+      <label class="f">名前
+        <input id="mName" required maxlength="20">
+      </label>
+      <label class="f">縁どりの色</label>
+      <div class="color-row">
+        <input type="color" id="mColor">
+        <span id="mColorHex" style="font-weight:700"></span>
+      </div>
+      <label class="f">立ち絵画像
+        <input id="mImage" type="file" accept="image/*">
+      </label>
+      <div class="err" id="mErr"></div>
+      <div class="btn-row">
+        <button class="btn ghost" type="button" id="mCancel">閉じる</button>
+        <button class="btn ghost" type="button" id="mClearImg">画像を外す</button>
+        <button class="btn primary" type="submit">保存する</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFirestore, collection, addDoc, doc, setDoc, updateDoc, deleteDoc, onSnapshot }
+  from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
 const firebaseConfig = {
   apiKey: "AIzaSyDhkybcU2gB0ScMPywW0WTYFkXy0iEtxMA",
   authDomain: "obake-kenkyujo-calendar.firebaseapp.com",
@@ -74,42 +315,291 @@ const firebaseConfig = {
   appId: "1:167057238758:web:d7869be8522a991dbce927"
 };
 const db = getFirestore(initializeApp(firebaseConfig));
-let cur = new Date(); cur.setDate(1);
-let selected = null;
+
+const DEFAULT_MEMBERS = [
+  { name:"槝シノノ", role:"長女", color:"#e8a2c0", image:"" },
+  { name:"槝ロロイ", role:"次女", color:"#9fd8c9", image:"" },
+  { name:"槝ククル", role:"三女", color:"#b7a6e8", image:"" },
+];
+let members = DEFAULT_MEMBERS.map(m => ({...m}));
 let events = [];
-onSnapshot(collection(db, "events"), snap => {
-  events = snap.docs.map(d => ({id:d.id, ...d.data()}));
-  render();
-});
-const grid = document.getElementById('grid');
-function key(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function render(){
-  document.getElementById('month').textContent = cur.getFullYear()+'年'+(cur.getMonth()+1)+'月';
-  grid.innerHTML = ['日','月','火','水','木','金','土'].map(x=>`<div class="dow">${x}</div>`).join('');
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const keyOf = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const todayKey = () => keyOf(new Date());
+const DOW = ["日","月","火","水","木","金","土"];
+
+/* 立ち絵プレースホルダー（おばけシルエット） */
+function ghostSVG(color){
+  return `<svg viewBox="0 0 100 130" aria-hidden="true">
+    <path d="M50 6 C26 6 14 28 14 52 L14 118 L27 106 L38 118 L50 106 L62 118 L73 106 L86 118 L86 52 C86 28 74 6 50 6 Z"
+      fill="rgba(245,240,255,.92)" stroke="${esc(color)}" stroke-width="3"/>
+    <circle cx="37" cy="52" r="5" fill="#2b2118"/>
+    <circle cx="63" cy="52" r="5" fill="#2b2118"/>
+    <ellipse cx="50" cy="68" rx="6" ry="8" fill="#2b2118"/>
+    <circle cx="27" cy="64" r="6" fill="${esc(color)}" opacity=".55"/>
+    <circle cx="73" cy="64" r="6" fill="${esc(color)}" opacity=".55"/>
+  </svg>`;
+}
+function portraitHTML(m){
+  return m.image
+    ? `<img src="${esc(m.image)}" alt="${esc(m.name)}の立ち絵">`
+    : ghostSVG(m.color);
+}
+
+/* ===== 三姉妹 ===== */
+function renderSisters(){
+  $("sisters").innerHTML = members.map((m,i)=>`
+    <button class="sister" type="button" data-member="${i}" aria-label="${esc(m.name)}の設定">
+      <span class="portrait" style="--c:${esc(m.color)};display:flex">${portraitHTML(m)}</span>
+      <span class="plate">${esc(m.name)}</span>
+      <span class="role">${esc(m.role)}</span>
+    </button>`).join("");
+  document.querySelectorAll("[data-member]").forEach(b =>
+    b.onclick = () => openMember(Number(b.dataset.member)));
+}
+
+/* ===== カレンダー ===== */
+let cur = new Date(); cur.setDate(1);
+function eventsOn(k){
+  return events.filter(e => e.date === k)
+    .sort((a,b) => (a.time||"99:99").localeCompare(b.time||"99:99"));
+}
+function whoDots(who){
+  const list = Array.isArray(who) ? who : (who ? [who] : []);
+  return list.map(name => {
+    const m = members.find(x => x.name === name);
+    return `<i style="background:${esc(m ? m.color : "#999")}"></i>`;
+  }).join("");
+}
+function renderCal(){
+  $("month").textContent = `${cur.getFullYear()}年 ${cur.getMonth()+1}月`;
+  let html = DOW.map((d,i)=>
+    `<div class="dow ${i===0?"sun":i===6?"sat":""}">${d}</div>`).join("");
   const first = new Date(cur.getFullYear(), cur.getMonth(), 1);
-  for(let i=0;i<first.getDay();i++) grid.innerHTML += '<div></div>';
+  for(let i=0;i<first.getDay();i++) html += `<div class="day empty"></div>`;
   const days = new Date(cur.getFullYear(), cur.getMonth()+1, 0).getDate();
-  const today = key(new Date());
+  const tk = todayKey();
   for(let d=1; d<=days; d++){
     const date = new Date(cur.getFullYear(), cur.getMonth(), d);
-    const k = key(date);
-    const evs = events.filter(e=>e.date===k).map(e=>`<span class="ev">${e.time||''} ${e.who} ${e.title}</span>`).join('');
-    grid.innerHTML += `<button class="day ${k===today?'today':''}" data-date="${k}">${d}${evs}</button>`;
+    const k = keyOf(date), dow = date.getDay();
+    const evs = eventsOn(k);
+    const shown = evs.slice(0,3).map(e=>`
+      <span class="ev"><span class="dot" style="background:${esc((members.find(m=>m.name===(Array.isArray(e.who)?e.who[0]:e.who))||{}).color||"#999")}"></span>
+      <span class="t">${e.time?esc(e.time)+" ":""}${esc(e.title)}</span></span>`).join("");
+    const more = evs.length>3 ? `<div class="more">ほか ${evs.length-3} 件</div>` : "";
+    html += `<button type="button" class="day ${dow===0?"sun":dow===6?"sat":""} ${k===tk?"today":""}" data-date="${k}">
+      <span class="num">${d}</span>${k===tk?'<span class="today-badge">今日</span>':""}${shown}${more}
+    </button>`;
   }
-  document.querySelectorAll('.day').forEach(b=>b.onclick=()=>{
-    selected=b.dataset.date;
-    document.getElementById('dlgDate').textContent=selected;
-    document.getElementById('dlg').showModal();
+  $("grid").innerHTML = html;
+  document.querySelectorAll("[data-date]").forEach(b =>
+    b.onclick = () => openDay(b.dataset.date));
+}
+
+/* ===== これからの予定 ===== */
+function renderUpcoming(){
+  const tk = todayKey();
+  const list = events.filter(e => e.date >= tk)
+    .sort((a,b) => (a.date+(a.time||"")).localeCompare(b.date+(b.time||"")))
+    .slice(0,10);
+  $("upList").innerHTML = list.length ? list.map(e=>{
+    const [y,m,d] = e.date.split("-").map(Number);
+    const dow = DOW[new Date(y,m-1,d).getDay()];
+    const who = Array.isArray(e.who) ? e.who : (e.who ? [e.who] : []);
+    return `<button type="button" class="up-item" data-up="${esc(e.id)}">
+      <span class="up-date"><span class="m">${m}月</span><br><span class="d">${d}</span><br><span class="m">${dow}曜</span></span>
+      <span class="up-body">
+        <span class="up-title">${esc(e.title)}</span>
+        <span class="up-meta">
+          ${e.kind?`<span class="kind">${esc(e.kind)}</span>`:""}
+          ${e.time?`<span>${esc(e.time)}〜</span>`:""}
+          ${who.length?`<span class="who-dots">${whoDots(who)}</span><span>${esc(who.join("・"))}</span>`:""}
+        </span>
+      </span>
+    </button>`;
+  }).join("") : `<div class="up-empty">予定はまだありません。日付をタップして入れてみてください。</div>`;
+  document.querySelectorAll("[data-up]").forEach(b => b.onclick = () => {
+    const e = events.find(x => x.id === b.dataset.up);
+    if(e) openDay(e.date, e);
   });
 }
-document.getElementById('prev').onclick=()=>{cur.setMonth(cur.getMonth()-1);render()};
-document.getElementById('next').onclick=()=>{cur.setMonth(cur.getMonth()+1);render()};
-document.getElementById('save').onclick=async()=>{
-  const title=document.getElementById('title').value.trim();
-  if(!title) return;
-  await addDoc(collection(db, "events"), {date:selected,title,who:document.getElementById('who').value,time:document.getElementById('time').value,memo:document.getElementById('memo').value});
+
+function renderAll(){ renderSisters(); renderCal(); renderUpcoming(); }
+$("prev").onclick = () => { cur.setMonth(cur.getMonth()-1); renderCal(); };
+$("next").onclick = () => { cur.setMonth(cur.getMonth()+1); renderCal(); };
+
+/* ===== Firestore 購読 =====
+   events コレクションに予定と、kind:"member" の立ち絵設定を同居させる
+   （セキュリティルールが events のみ許可のため） */
+onSnapshot(collection(db, "events"), snap => {
+  const docs = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+  events = docs.filter(d => d.kind !== "member");
+  members = DEFAULT_MEMBERS.map((def,i) => {
+    const saved = docs.find(d => d.id === `__member_${i}`);
+    return saved ? { ...def, name:saved.name||def.name, color:saved.color||def.color, image:saved.image||"" } : {...def};
+  });
+  renderAll();
+  if(dayDlg.open && selectedDate) fillDayEvents();
+}, err => {
+  console.error(err);
+  $("upList").innerHTML = `<div class="up-empty">予定を読み込めませんでした。通信状態を確認してください。</div>`;
+});
+
+/* ===== 日付シート（追加・編集・削除） ===== */
+const dayDlg = $("dayDlg");
+let selectedDate = null, editingId = null, whoSelected = new Set();
+
+function renderWhoRow(){
+  $("whoRow").innerHTML = members.map(m=>`
+    <button type="button" class="who-chip ${whoSelected.has(m.name)?"on":""}"
+      style="--c:${esc(m.color)}" data-who="${esc(m.name)}">${esc(m.name)}</button>`).join("");
+  document.querySelectorAll("[data-who]").forEach(b => b.onclick = () => {
+    whoSelected.has(b.dataset.who) ? whoSelected.delete(b.dataset.who) : whoSelected.add(b.dataset.who);
+    renderWhoRow();
+  });
+}
+function fillDayEvents(){
+  const evs = eventsOn(selectedDate);
+  $("dayNote").textContent = evs.length
+    ? "予定をタップすると編集できます。下の欄から新しい予定も入れられます。"
+    : "この日の予定はまだありません。下の欄から入れられます。";
+  $("dayEvents").innerHTML = evs.map(e=>{
+    const who = Array.isArray(e.who) ? e.who : (e.who ? [e.who] : []);
+    return `<button type="button" class="day-ev" data-ev="${esc(e.id)}">
+      <span class="who-dots">${whoDots(who)}</span>
+      <span class="grow">
+        <span class="tt">${e.time?esc(e.time)+" ":""}${esc(e.title)}</span>
+        <span class="mm" style="display:block">${esc([e.kind, who.join("・"), e.memo].filter(Boolean).join(" ／ "))}</span>
+      </span><span>✎</span>
+    </button>`;
+  }).join("");
+  document.querySelectorAll("[data-ev]").forEach(b => b.onclick = () => {
+    const e = events.find(x => x.id === b.dataset.ev);
+    if(e) loadIntoForm(e);
+  });
+}
+function loadIntoForm(e){
+  editingId = e.id;
+  $("fTitle").value = e.title || "";
+  $("fKind").value = e.kind || "配信";
+  $("fTime").value = e.time || "";
+  $("fMemo").value = e.memo || "";
+  whoSelected = new Set(Array.isArray(e.who) ? e.who : (e.who ? [e.who] : []));
+  renderWhoRow();
+  $("evDelete").hidden = false;
+  $("evSave").textContent = "変更を保存する";
+  $("evErr").textContent = "";
+}
+function resetForm(){
+  editingId = null;
+  $("evForm").reset();
+  whoSelected = new Set(members.map(m => m.name));
+  renderWhoRow();
+  $("evDelete").hidden = true;
+  $("evSave").textContent = "保存する";
+  $("evErr").textContent = "";
+}
+function openDay(dateKey, eventToEdit){
+  selectedDate = dateKey;
+  const [y,m,d] = dateKey.split("-").map(Number);
+  $("dayTitle").textContent = `${y}年${m}月${d}日（${DOW[new Date(y,m-1,d).getDay()]}）`;
+  resetForm();
+  fillDayEvents();
+  if(eventToEdit) loadIntoForm(eventToEdit);
+  if(!dayDlg.open) dayDlg.showModal();
+}
+$("evCancel").onclick = () => dayDlg.close();
+dayDlg.addEventListener("click", e => { if(e.target === dayDlg) dayDlg.close(); });
+
+$("evForm").onsubmit = async e => {
+  e.preventDefault();
+  const title = $("fTitle").value.trim();
+  if(!title){ $("evErr").textContent = "タイトルを入れてください。"; return; }
+  const data = {
+    date: selectedDate, title,
+    kind: $("fKind").value, time: $("fTime").value,
+    who: [...whoSelected], memo: $("fMemo").value.trim(),
+  };
+  $("evSave").disabled = true;
+  try{
+    if(editingId) await updateDoc(doc(db,"events",editingId), data);
+    else await addDoc(collection(db,"events"), data);
+    dayDlg.close();
+  }catch(err){
+    console.error(err);
+    $("evErr").textContent = "保存できませんでした。通信状態を確認してもう一度どうぞ。";
+  }finally{ $("evSave").disabled = false; }
 };
-render();
+$("evDelete").onclick = async () => {
+  if(!editingId) return;
+  if(!confirm("この予定を削除しますか？")) return;
+  try{ await deleteDoc(doc(db,"events",editingId)); dayDlg.close(); }
+  catch(err){ console.error(err); $("evErr").textContent = "削除できませんでした。"; }
+};
+
+/* ===== 立ち絵シート ===== */
+const memberDlg = $("memberDlg");
+let memberIndex = 0, memberImage = "";
+function refreshMemberPreview(){
+  const p = $("memberPreview");
+  p.style.setProperty("--c", $("mColor").value);
+  p.innerHTML = memberImage
+    ? `<img src="${esc(memberImage)}" alt="">`
+    : ghostSVG($("mColor").value);
+  $("mColorHex").textContent = $("mColor").value;
+}
+function openMember(i){
+  memberIndex = i;
+  const m = members[i];
+  $("memberTitle").textContent = `${m.role}・${m.name} の設定`;
+  $("mName").value = m.name;
+  $("mColor").value = /^#[0-9a-f]{6}$/i.test(m.color) ? m.color : "#999999";
+  memberImage = m.image || "";
+  $("mImage").value = "";
+  $("mErr").textContent = "";
+  refreshMemberPreview();
+  memberDlg.showModal();
+}
+$("mColor").oninput = refreshMemberPreview;
+$("mCancel").onclick = () => memberDlg.close();
+memberDlg.addEventListener("click", e => { if(e.target === memberDlg) memberDlg.close(); });
+$("mClearImg").onclick = () => { memberImage = ""; $("mImage").value = ""; refreshMemberPreview(); };
+$("mImage").onchange = () => {
+  const file = $("mImage").files[0];
+  if(!file) return;
+  const img = new Image();
+  img.onload = () => {
+    const max = 640, scale = Math.min(1, max / Math.max(img.width, img.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.width*scale); c.height = Math.round(img.height*scale);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    memberImage = c.toDataURL("image/jpeg", .82);
+    URL.revokeObjectURL(img.src);
+    refreshMemberPreview();
+  };
+  img.onerror = () => { $("mErr").textContent = "画像を読み込めませんでした。"; };
+  img.src = URL.createObjectURL(file);
+};
+$("memberForm").onsubmit = async e => {
+  e.preventDefault();
+  const name = $("mName").value.trim();
+  if(!name){ $("mErr").textContent = "名前を入れてください。"; return; }
+  try{
+    await setDoc(doc(db,"events",`__member_${memberIndex}`), {
+      kind:"member", name, color:$("mColor").value, image:memberImage,
+    });
+    memberDlg.close();
+  }catch(err){
+    console.error(err);
+    $("mErr").textContent = "保存できませんでした。画像が大きい場合は小さい画像でどうぞ。";
+  }
+};
+
+renderAll();
 </script>
 </body>
 </html>

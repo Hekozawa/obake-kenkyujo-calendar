@@ -265,7 +265,7 @@ label.f textarea{min-height:64px; resize:vertical}
       </label>
       <div class="err" id="evErr"></div>
       <div class="btn-row">
-        <button class="btn ghost" type="button" id="evCancel">閉じる</button>
+        <button class="btn ghost" type="button" id="evCancel" onclick="document.getElementById('dayDlg').close()">閉じる</button>
         <button class="btn danger" type="button" id="evDelete" hidden>削除</button>
         <button class="btn primary" type="submit" id="evSave">保存する</button>
       </div>
@@ -293,7 +293,7 @@ label.f textarea{min-height:64px; resize:vertical}
       </label>
       <div class="err" id="mErr"></div>
       <div class="btn-row">
-        <button class="btn ghost" type="button" id="mCancel">閉じる</button>
+        <button class="btn ghost" type="button" id="mCancel" onclick="document.getElementById('memberDlg').close()">閉じる</button>
         <button class="btn ghost" type="button" id="mClearImg">画像を外す</button>
         <button class="btn primary" type="submit">保存する</button>
       </div>

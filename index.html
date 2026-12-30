@@ -273,18 +273,17 @@ body.intro-locked{overflow:hidden}
 .mansion-svg .win{fill:#f6c453;stroke:#c9a45c;stroke-width:1.7}
 .mansion-svg .win-bar{fill:none;stroke:#7d5f2a;stroke-width:1.3}
 .mansion-svg .win-sill{fill:#171126;stroke:#c9a45c;stroke-width:.8}
-.mansion-svg .win-glow{fill:#f6c453;opacity:.5}
+.mansion-svg .win-glow{fill:#f6c453;opacity:.2}
 .mansion-svg .door-frame{fill:#120d22;stroke:#c9a45c;stroke-width:2.8}
 .mansion-svg .door-light{opacity:1}
-.mansion-svg .floor-light{opacity:.6;transform-box:fill-box;transform-origin:50% 0}
+.mansion-svg .floor-light{opacity:.6}
 .mansion-svg .plaque rect{fill:#171126;stroke:#c9a45c;stroke-width:1.6}
 .mansion-svg .plaque text{fill:#ecd29a;font-size:12px;letter-spacing:.12em;font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif}
-.mansion-svg .door{transform-box:fill-box}
 .mansion-svg .door>path:first-child{fill:#33200f;stroke:#c9a45c;stroke-width:1.8}
 .mansion-svg .door-panel{fill:none;stroke:#8a6428;stroke-width:1.4}
 .mansion-svg .door-knob{fill:#ecd29a}
-.mansion-svg .door-l{transform-origin:0% 50%;transform:scaleX(.07);filter:brightness(.5)}
-.mansion-svg .door-r{transform-origin:100% 50%;transform:scaleX(.07);filter:brightness(.5)}
+.mansion-svg .door-l{transform:matrix(.12,.12,0,1,227.04,-30.96);filter:brightness(.55)}
+.mansion-svg .door-r{transform:matrix(.12,-.12,0,1,300.96,41.04);filter:brightness(.55)}
 .mansion-svg .steps{stroke:#4a3d63;stroke-width:5;stroke-linecap:round}
 .mansion-svg .lamp-glow{fill:#f6c453;opacity:.45;animation:lamp-flicker 3.1s ease-in-out infinite}
 .mansion-svg .lamp-post{fill:#171126}
@@ -296,13 +295,10 @@ body.intro-locked{overflow:hidden}
 .hero-title h1{font-size:38px}
 @media(min-width:640px){.hero-title h1{font-size:50px}}
 .hero-title .sub{margin-top:6px}
-.replay-btn{position:absolute;left:12px;bottom:104px;z-index:4;font:inherit;font-size:12px;cursor:pointer;color:#ecd29a;
-  background:rgba(10,6,18,.55);border:1px solid #c9a45c88;border-radius:999px;padding:7px 16px;letter-spacing:.1em}
-.replay-btn:active{transform:scale(.96)}
 .frame{margin-top:-92px;z-index:3;padding-top:18px;background:linear-gradient(160deg,rgba(43,33,64,.94),rgba(30,23,48,.94) 55%,rgba(36,27,56,.94))}
 .frame .title-row h1{font-size:28px}
 .frame .sisters{margin-top:16px}
-@media(min-width:640px){.frame{margin-top:-118px}.replay-btn{bottom:132px}}
+@media(min-width:640px){.frame{margin-top:-118px}}
 
 /* オーバーレイ */
 .intro-overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;cursor:pointer;
@@ -323,18 +319,18 @@ body.intro-locked{overflow:hidden}
 .intro-overlay.playing .w9{animation-delay:.87s}.intro-overlay.playing .w10{animation-delay:.96s}
 .intro-overlay.playing .round-win,.intro-overlay.playing .round-glow{animation-delay:1.05s}
 @keyframes winlight{from{fill:#241d3d}to{fill:#f6c453}}
-@keyframes winglow{from{opacity:0}to{opacity:.5}}
+@keyframes winglow{from{opacity:0}to{opacity:.2}}
 .intro-overlay.playing .lamp-l .lamp-glow{animation:lamp-in .5s ease .62s both,lamp-flicker 3.1s ease-in-out 1.12s infinite}
 .intro-overlay.playing .lamp-r .lamp-glow{animation:lamp-in .5s ease .78s both,lamp-flicker 3.1s ease-in-out 1.28s infinite}
 @keyframes lamp-in{from{opacity:0}to{opacity:.45}}
 .intro-overlay.playing .door-l{animation:door-open-l 1.25s cubic-bezier(.6,0,.3,1) .75s both}
 .intro-overlay.playing .door-r{animation:door-open-r 1.25s cubic-bezier(.6,0,.3,1) .85s both}
-@keyframes door-open-l{0%{transform:scaleX(1);filter:brightness(1)}18%{transform:scaleX(.94);filter:brightness(.96)}100%{transform:scaleX(.07);filter:brightness(.5)}}
-@keyframes door-open-r{0%{transform:scaleX(1);filter:brightness(1)}18%{transform:scaleX(.94);filter:brightness(.96)}100%{transform:scaleX(.07);filter:brightness(.5)}}
+@keyframes door-open-l{0%{transform:matrix(1,0,0,1,0,0);filter:brightness(1)}18%{transform:matrix(.96,.012,0,1,10.32,-3.1);filter:brightness(.97)}55%{transform:matrix(.55,.07,0,1,116.1,-18.06);filter:brightness(.8)}100%{transform:matrix(.12,.12,0,1,227.04,-30.96);filter:brightness(.55)}}
+@keyframes door-open-r{0%{transform:matrix(1,0,0,1,0,0);filter:brightness(1)}18%{transform:matrix(.96,-.012,0,1,13.68,4.1);filter:brightness(.97)}55%{transform:matrix(.55,-.07,0,1,153.9,23.94);filter:brightness(.8)}100%{transform:matrix(.12,-.12,0,1,300.96,41.04);filter:brightness(.55)}}
 .intro-overlay.playing .door-light{animation:doorlight-in .9s ease .8s both}
 @keyframes doorlight-in{from{opacity:0}to{opacity:1}}
 .intro-overlay.playing .floor-light{animation:floorlight-in .85s ease .95s both}
-@keyframes floorlight-in{from{opacity:0;transform:scaleY(0)}to{opacity:.6;transform:scaleY(1)}}
+@keyframes floorlight-in{from{opacity:0;transform:matrix(1,0,0,0,0,490)}to{opacity:.6;transform:matrix(1,0,0,1,0,0)}}
 .intro-title{position:absolute;left:0;right:0;top:52%;text-align:center;pointer-events:none;padding:0 16px;opacity:0}
 .intro-overlay.playing .intro-title{animation:intro-title-in .75s cubic-bezier(.22,.61,.36,1) 1.35s both}
 @keyframes intro-title-in{
@@ -445,39 +441,39 @@ body.page-revealed .cal-section.reveal{transition-delay:.24s}
     <rect x="296" y="92" width="8" height="34" fill="#171126"/><circle cx="300" cy="88" r="6" fill="#ecd29a"/>
   </g>
   <!-- 丸窓 -->
-  <ellipse class="win-glow round-glow" cx="300" cy="190" rx="34" ry="34"/>
+  <ellipse class="win-glow round-glow" cx="300" cy="190" rx="30" ry="30"/>
   <circle class="win round-win" cx="300" cy="190" r="19"/>
   <path class="win-bar" d="M300 171 V209 M281 190 H319 M287 177 L313 203 M313 177 L287 203"/>
   <circle cx="300" cy="190" r="19" fill="none" stroke="#c9a45c" stroke-width="2.4"/>
   <!-- 窓10枚 -->
-  <ellipse class="win-glow w1" cx="116.0" cy="248.0" rx="45.0" ry="37.44"/>
+  <ellipse class="win-glow w1" cx="116.0" cy="248.0" rx="30" ry="30"/>
     <path class="win w1" d="M98 274 L98 240.0 Q116.0 211.2 134 240.0 L134 274 Z"/>
     <path class="win-bar" d="M116.0 223 L116.0 274 M99 250.6 L133 250.6"/>
-    <rect class="win-sill" x="95" y="274" width="42" height="4" rx="2"/><ellipse class="win-glow w2" cx="484.0" cy="248.0" rx="45.0" ry="37.44"/>
+    <rect class="win-sill" x="95" y="274" width="42" height="4" rx="2"/><ellipse class="win-glow w2" cx="484.0" cy="248.0" rx="30" ry="30"/>
     <path class="win w2" d="M466 274 L466 240.0 Q484.0 211.2 502 240.0 L502 274 Z"/>
     <path class="win-bar" d="M484.0 223 L484.0 274 M467 250.6 L501 250.6"/>
-    <rect class="win-sill" x="463" y="274" width="42" height="4" rx="2"/><ellipse class="win-glow w3" cx="207.0" cy="281.0" rx="42.5" ry="41.76"/>
+    <rect class="win-sill" x="463" y="274" width="42" height="4" rx="2"/><ellipse class="win-glow w3" cx="207.0" cy="281.0" rx="28" ry="30"/>
     <path class="win w3" d="M190 310 L190 269.0 Q207.0 241.8 224 269.0 L224 310 Z"/>
     <path class="win-bar" d="M207.0 253 L207.0 310 M191 283.9 L223 283.9"/>
-    <rect class="win-sill" x="187" y="310" width="40" height="4" rx="2"/><ellipse class="win-glow w4" cx="393.0" cy="281.0" rx="42.5" ry="41.76"/>
+    <rect class="win-sill" x="187" y="310" width="40" height="4" rx="2"/><ellipse class="win-glow w4" cx="393.0" cy="281.0" rx="28" ry="30"/>
     <path class="win w4" d="M376 310 L376 269.0 Q393.0 241.8 410 269.0 L410 310 Z"/>
     <path class="win-bar" d="M393.0 253 L393.0 310 M377 283.9 L409 283.9"/>
-    <rect class="win-sill" x="373" y="310" width="40" height="4" rx="2"/><ellipse class="win-glow w5" cx="116.0" cy="328.0" rx="45.0" ry="37.44"/>
+    <rect class="win-sill" x="373" y="310" width="40" height="4" rx="2"/><ellipse class="win-glow w5" cx="116.0" cy="328.0" rx="30" ry="30"/>
     <path class="win w5" d="M98 354 L98 320.0 Q116.0 291.2 134 320.0 L134 354 Z"/>
     <path class="win-bar" d="M116.0 303 L116.0 354 M99 330.6 L133 330.6"/>
-    <rect class="win-sill" x="95" y="354" width="42" height="4" rx="2"/><ellipse class="win-glow w6" cx="484.0" cy="328.0" rx="45.0" ry="37.44"/>
+    <rect class="win-sill" x="95" y="354" width="42" height="4" rx="2"/><ellipse class="win-glow w6" cx="484.0" cy="328.0" rx="30" ry="30"/>
     <path class="win w6" d="M466 354 L466 320.0 Q484.0 291.2 502 320.0 L502 354 Z"/>
     <path class="win-bar" d="M484.0 303 L484.0 354 M467 330.6 L501 330.6"/>
-    <rect class="win-sill" x="463" y="354" width="42" height="4" rx="2"/><ellipse class="win-glow w7" cx="207.0" cy="375.0" rx="42.5" ry="38.879999999999995"/>
+    <rect class="win-sill" x="463" y="354" width="42" height="4" rx="2"/><ellipse class="win-glow w7" cx="207.0" cy="375.0" rx="28" ry="30"/>
     <path class="win w7" d="M190 402 L190 365.0 Q207.0 337.8 224 365.0 L224 402 Z"/>
     <path class="win-bar" d="M207.0 349 L207.0 402 M191 377.7 L223 377.7"/>
-    <rect class="win-sill" x="187" y="402" width="40" height="4" rx="2"/><ellipse class="win-glow w8" cx="393.0" cy="375.0" rx="42.5" ry="38.879999999999995"/>
+    <rect class="win-sill" x="187" y="402" width="40" height="4" rx="2"/><ellipse class="win-glow w8" cx="393.0" cy="375.0" rx="28" ry="30"/>
     <path class="win w8" d="M376 402 L376 365.0 Q393.0 337.8 410 365.0 L410 402 Z"/>
     <path class="win-bar" d="M393.0 349 L393.0 402 M377 377.7 L409 377.7"/>
-    <rect class="win-sill" x="373" y="402" width="40" height="4" rx="2"/><ellipse class="win-glow w9" cx="116.0" cy="408.0" rx="45.0" ry="37.44"/>
+    <rect class="win-sill" x="373" y="402" width="40" height="4" rx="2"/><ellipse class="win-glow w9" cx="116.0" cy="408.0" rx="30" ry="30"/>
     <path class="win w9" d="M98 434 L98 400.0 Q116.0 371.2 134 400.0 L134 434 Z"/>
     <path class="win-bar" d="M116.0 383 L116.0 434 M99 410.6 L133 410.6"/>
-    <rect class="win-sill" x="95" y="434" width="42" height="4" rx="2"/><ellipse class="win-glow w10" cx="484.0" cy="408.0" rx="45.0" ry="37.44"/>
+    <rect class="win-sill" x="95" y="434" width="42" height="4" rx="2"/><ellipse class="win-glow w10" cx="484.0" cy="408.0" rx="30" ry="30"/>
     <path class="win w10" d="M466 434 L466 400.0 Q484.0 371.2 502 400.0 L502 434 Z"/>
     <path class="win-bar" d="M484.0 383 L484.0 434 M467 410.6 L501 410.6"/>
     <rect class="win-sill" x="463" y="434" width="42" height="4" rx="2"/>
@@ -583,39 +579,39 @@ body.page-revealed .cal-section.reveal{transition-delay:.24s}
     <rect x="296" y="92" width="8" height="34" fill="#171126"/><circle cx="300" cy="88" r="6" fill="#ecd29a"/>
   </g>
   <!-- 丸窓 -->
-  <ellipse class="win-glow round-glow" cx="300" cy="190" rx="34" ry="34"/>
+  <ellipse class="win-glow round-glow" cx="300" cy="190" rx="30" ry="30"/>
   <circle class="win round-win" cx="300" cy="190" r="19"/>
   <path class="win-bar" d="M300 171 V209 M281 190 H319 M287 177 L313 203 M313 177 L287 203"/>
   <circle cx="300" cy="190" r="19" fill="none" stroke="#c9a45c" stroke-width="2.4"/>
   <!-- 窓10枚 -->
-  <ellipse class="win-glow w1" cx="116.0" cy="248.0" rx="45.0" ry="37.44"/>
+  <ellipse class="win-glow w1" cx="116.0" cy="248.0" rx="30" ry="30"/>
     <path class="win w1" d="M98 274 L98 240.0 Q116.0 211.2 134 240.0 L134 274 Z"/>
     <path class="win-bar" d="M116.0 223 L116.0 274 M99 250.6 L133 250.6"/>
-    <rect class="win-sill" x="95" y="274" width="42" height="4" rx="2"/><ellipse class="win-glow w2" cx="484.0" cy="248.0" rx="45.0" ry="37.44"/>
+    <rect class="win-sill" x="95" y="274" width="42" height="4" rx="2"/><ellipse class="win-glow w2" cx="484.0" cy="248.0" rx="30" ry="30"/>
     <path class="win w2" d="M466 274 L466 240.0 Q484.0 211.2 502 240.0 L502 274 Z"/>
     <path class="win-bar" d="M484.0 223 L484.0 274 M467 250.6 L501 250.6"/>
-    <rect class="win-sill" x="463" y="274" width="42" height="4" rx="2"/><ellipse class="win-glow w3" cx="207.0" cy="281.0" rx="42.5" ry="41.76"/>
+    <rect class="win-sill" x="463" y="274" width="42" height="4" rx="2"/><ellipse class="win-glow w3" cx="207.0" cy="281.0" rx="28" ry="30"/>
     <path class="win w3" d="M190 310 L190 269.0 Q207.0 241.8 224 269.0 L224 310 Z"/>
     <path class="win-bar" d="M207.0 253 L207.0 310 M191 283.9 L223 283.9"/>
-    <rect class="win-sill" x="187" y="310" width="40" height="4" rx="2"/><ellipse class="win-glow w4" cx="393.0" cy="281.0" rx="42.5" ry="41.76"/>
+    <rect class="win-sill" x="187" y="310" width="40" height="4" rx="2"/><ellipse class="win-glow w4" cx="393.0" cy="281.0" rx="28" ry="30"/>
     <path class="win w4" d="M376 310 L376 269.0 Q393.0 241.8 410 269.0 L410 310 Z"/>
     <path class="win-bar" d="M393.0 253 L393.0 310 M377 283.9 L409 283.9"/>
-    <rect class="win-sill" x="373" y="310" width="40" height="4" rx="2"/><ellipse class="win-glow w5" cx="116.0" cy="328.0" rx="45.0" ry="37.44"/>
+    <rect class="win-sill" x="373" y="310" width="40" height="4" rx="2"/><ellipse class="win-glow w5" cx="116.0" cy="328.0" rx="30" ry="30"/>
     <path class="win w5" d="M98 354 L98 320.0 Q116.0 291.2 134 320.0 L134 354 Z"/>
     <path class="win-bar" d="M116.0 303 L116.0 354 M99 330.6 L133 330.6"/>
-    <rect class="win-sill" x="95" y="354" width="42" height="4" rx="2"/><ellipse class="win-glow w6" cx="484.0" cy="328.0" rx="45.0" ry="37.44"/>
+    <rect class="win-sill" x="95" y="354" width="42" height="4" rx="2"/><ellipse class="win-glow w6" cx="484.0" cy="328.0" rx="30" ry="30"/>
     <path class="win w6" d="M466 354 L466 320.0 Q484.0 291.2 502 320.0 L502 354 Z"/>
     <path class="win-bar" d="M484.0 303 L484.0 354 M467 330.6 L501 330.6"/>
-    <rect class="win-sill" x="463" y="354" width="42" height="4" rx="2"/><ellipse class="win-glow w7" cx="207.0" cy="375.0" rx="42.5" ry="38.879999999999995"/>
+    <rect class="win-sill" x="463" y="354" width="42" height="4" rx="2"/><ellipse class="win-glow w7" cx="207.0" cy="375.0" rx="28" ry="30"/>
     <path class="win w7" d="M190 402 L190 365.0 Q207.0 337.8 224 365.0 L224 402 Z"/>
     <path class="win-bar" d="M207.0 349 L207.0 402 M191 377.7 L223 377.7"/>
-    <rect class="win-sill" x="187" y="402" width="40" height="4" rx="2"/><ellipse class="win-glow w8" cx="393.0" cy="375.0" rx="42.5" ry="38.879999999999995"/>
+    <rect class="win-sill" x="187" y="402" width="40" height="4" rx="2"/><ellipse class="win-glow w8" cx="393.0" cy="375.0" rx="28" ry="30"/>
     <path class="win w8" d="M376 402 L376 365.0 Q393.0 337.8 410 365.0 L410 402 Z"/>
     <path class="win-bar" d="M393.0 349 L393.0 402 M377 377.7 L409 377.7"/>
-    <rect class="win-sill" x="373" y="402" width="40" height="4" rx="2"/><ellipse class="win-glow w9" cx="116.0" cy="408.0" rx="45.0" ry="37.44"/>
+    <rect class="win-sill" x="373" y="402" width="40" height="4" rx="2"/><ellipse class="win-glow w9" cx="116.0" cy="408.0" rx="30" ry="30"/>
     <path class="win w9" d="M98 434 L98 400.0 Q116.0 371.2 134 400.0 L134 434 Z"/>
     <path class="win-bar" d="M116.0 383 L116.0 434 M99 410.6 L133 410.6"/>
-    <rect class="win-sill" x="95" y="434" width="42" height="4" rx="2"/><ellipse class="win-glow w10" cx="484.0" cy="408.0" rx="45.0" ry="37.44"/>
+    <rect class="win-sill" x="95" y="434" width="42" height="4" rx="2"/><ellipse class="win-glow w10" cx="484.0" cy="408.0" rx="30" ry="30"/>
     <path class="win w10" d="M466 434 L466 400.0 Q484.0 371.2 502 400.0 L502 434 Z"/>
     <path class="win-bar" d="M484.0 383 L484.0 434 M467 410.6 L501 410.6"/>
     <rect class="win-sill" x="463" y="434" width="42" height="4" rx="2"/>
@@ -661,7 +657,6 @@ body.page-revealed .cal-section.reveal{transition-delay:.24s}
         <div class="sub mincho">〜今月のシフト〜</div>
       </div>
     </div>
-    <button class="replay-btn" type="button" id="replayBtn">扉をもう一度開く</button>
   </section>
 
   <main class="frame reveal" id="frame"></main>
@@ -725,7 +720,6 @@ body.page-revealed .cal-section.reveal{transition-delay:.24s}
 <script>
 (function(){
   var overlay = document.getElementById("introOverlay");
-  var replayBtn = document.getElementById("replayBtn");
   var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var leaveTimer = null, doneTimer = null, skipTimer = null;
   function clearTimers(){
@@ -744,15 +738,6 @@ body.page-revealed .cal-section.reveal{transition-delay:.24s}
     leaveTimer = setTimeout(function(){ overlay.classList.add("leaving"); }, Math.max(0, leaveIn));
     doneTimer = setTimeout(finish, Math.max(0, doneIn));
   }
-  function play(){
-    overlay.hidden = false;
-    overlay.classList.remove("playing","leaving","skipping");
-    void overlay.offsetWidth;
-    overlay.classList.add("playing");
-    document.body.classList.add("intro-locked");
-    document.body.classList.remove("page-revealed");
-    schedule(2150, 2850);
-  }
   function skip(){
     if(overlay.hidden || overlay.classList.contains("skipping")) return;
     clearTimers();
@@ -763,10 +748,6 @@ body.page-revealed .cal-section.reveal{transition-delay:.24s}
   overlay.addEventListener("click", skip);
   overlay.addEventListener("keydown", function(e){
     if(e.key === "Enter" || e.key === " "){ e.preventDefault(); skip(); }
-  });
-  replayBtn.addEventListener("click", function(){
-    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
-    if(!reduced) play();
   });
   if(reduced){
     finish();

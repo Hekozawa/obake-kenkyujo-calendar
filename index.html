@@ -356,7 +356,8 @@ body.intro-locked{overflow:hidden}
 body.page-revealed .reveal{opacity:1;transform:none}
 body.page-revealed .settings.reveal{transition-delay:.08s}
 body.page-revealed .upcoming.reveal{transition-delay:.16s}
-body.page-revealed .cal-section.reveal{transition-delay:.24s}
+body.page-revealed .votes.reveal{transition-delay:.20s}
+body.page-revealed .cal-section.reveal{transition-delay:.28s}
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
@@ -382,6 +383,51 @@ body.page-revealed .cal-section.reveal{transition-delay:.24s}
 .setting-save:disabled{opacity:.55}
 .setting-status{font-size:12px;color:#9a8c6d}
 .cal-section{margin-top:36px}
+
+/* ===== 撮影日の○×投票 ===== */
+.votes{margin-top:34px}
+.votes h2{margin:0;text-align:center;font-weight:700;font-size:20px;letter-spacing:.25em;text-indent:.25em;color:#ecd29a;
+  text-shadow:0 0 16px rgba(236,210,154,.4),0 2px 4px rgba(0,0,0,.6)}
+.vote-add{display:flex;gap:10px;align-items:stretch}
+.vote-add input[type=date]{flex:1;min-width:0;font:inherit;font-size:15px;color:#f2ead8;background:#171126;
+  border:1px solid #4a3d63;border-radius:8px;padding:12px;outline:none;color-scheme:dark}
+.vote-add input[type=date]:focus{border-color:#c9a45c}
+.vote-add-btn{flex:none;font:inherit;font-size:14px;font-weight:700;cursor:pointer;letter-spacing:.06em;
+  background:#c9a45c;color:#241a08;border:none;border-radius:8px;padding:12px 18px}
+.vote-add-btn:active{transform:scale(.98)}
+.vote-add-btn:disabled{opacity:.55}
+.vote-err{color:#ff9db0;font-size:13px;font-weight:700;min-height:18px;margin-top:8px;line-height:1.5}
+.vote-hint{text-align:center;font-size:12px;color:#9a8c6d;margin-top:2px;letter-spacing:.04em;line-height:1.7}
+.vote-empty{text-align:center;color:#b3a888;font-size:13px;line-height:1.8;padding:14px 0 4px}
+.vote-card{background:rgba(33,26,51,.85);border:1px solid #4a3d63;border-radius:8px;padding:14px;margin-top:12px}
+.vote-card.all-ok{border:1.5px solid #c9a45c;
+  background:linear-gradient(160deg,rgba(201,164,92,.28),rgba(33,26,51,.9) 60%);
+  box-shadow:0 0 22px rgba(201,164,92,.45),inset 0 0 0 1px rgba(236,210,154,.5)}
+.vote-head{display:flex;align-items:center;gap:10px}
+.vote-date{flex:1;font-weight:700;font-size:17px;letter-spacing:.08em;color:#ecd29a}
+.vote-all-badge{flex:none;font-size:12px;font-weight:700;color:#241a08;background:linear-gradient(180deg,#ecd29a,#c9a45c);
+  border-radius:999px;padding:3px 12px;letter-spacing:.1em;box-shadow:0 0 14px rgba(236,210,154,.6)}
+.vote-del{flex:none;font:inherit;font-size:12px;cursor:pointer;color:#b3a888;background:transparent;
+  border:1px solid #6b5f7d;border-radius:999px;padding:6px 14px;letter-spacing:.05em}
+.vote-del-confirm{flex:none;font:inherit;font-size:12px;font-weight:700;cursor:pointer;color:#fff;
+  background:#b03a4b;border:1px solid #b03a4b;border-radius:999px;padding:6px 14px}
+.vote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.vote-col{text-align:center}
+.vote-name{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--c);
+  border:1px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:999px;padding:3px 10px;
+  background:rgba(10,6,18,.45)}
+.vote-btns{display:flex;gap:8px;justify-content:center;margin-top:9px}
+.vote-btn{width:46px;height:46px;flex:none;border-radius:50%;cursor:pointer;font:inherit;font-size:20px;font-weight:700;
+  line-height:1;display:flex;align-items:center;justify-content:center;padding:0 0 2px;
+  background:rgba(10,6,18,.4);color:#9a8c6d;border:1.5px solid #4a3d63}
+.vote-btn:active{transform:scale(.92)}
+.vote-btn.ok.on{background:#c9a45c;border-color:#ecd29a;color:#241a08;box-shadow:0 0 16px rgba(236,210,154,.65)}
+.vote-btn.ng.on{background:#b03a4b;border-color:#ff9db0;color:#fff;box-shadow:0 0 14px rgba(176,58,75,.6)}
+.vote-state{font-size:11px;color:#9a8c6d;margin-top:7px;letter-spacing:.08em}
+.vote-mark{font-size:10px;font-weight:700;color:#6b5a38;margin-top:2px;letter-spacing:.14em}
+.vote-mark.all{color:#a9823f}
+.day.vote-all{background:rgba(201,164,92,.32);box-shadow:inset 0 0 0 1.5px #c9a45c;border-radius:6px}
 </style>
 </head>
 <body class="intro-locked">
@@ -674,6 +720,12 @@ body.page-revealed .cal-section.reveal{transition-delay:.24s}
     <div class="up-list" id="upList"></div>
   </section>
 
+  <section class="votes reveal">
+    <h2 class="mincho">撮影日の○×投票</h2>
+    <div class="divider"></div>
+    <div id="voteArea"></div>
+  </section>
+
   <section class="cal-section reveal">
     <h2 class="mincho">カレンダー</h2>
     <div class="divider"></div>
@@ -785,6 +837,7 @@ const DOW = ["日","月","火","水","木","金","土"];
 
 let members = DEFAULT_MEMBERS.map(m => ({...m}));
 let events = [];
+let votes = [];
 let settings = { about:"", chars:["","",""] };
 const settingDirty = new Set();
 let loaded = false, loadError = false;
@@ -901,8 +954,13 @@ function renderCalendar(){
       return `<span class="chip"><span class="dot" style="background:${esc(c)}"></span><span class="ct">${esc(e.title)}</span></span>`;
     }).join("");
     const more = evs.length > 2 ? `<div class="more">＋${evs.length-2}件</div>` : "";
-    cells += `<button type="button" class="day ${dow===0?"sun":dow===6?"sat":""} ${k===tk?"today":""}" data-date="${k}">
-      <span class="num">${d}</span>${k===tk ? '<span class="today-badge">今日</span>' : ""}${chips}${more}
+    const vote = votes.find(v => v.date === k);
+    const voteAll = vote && vote.marks.every(mk => mk === "o");
+    const voteMark = vote
+      ? `<div class="vote-mark ${voteAll?"all":""}">${vote.marks.map(mk => mk==="o"?"○":mk==="x"?"×":"−").join("")}</div>`
+      : "";
+    cells += `<button type="button" class="day ${dow===0?"sun":dow===6?"sat":""} ${k===tk?"today":""} ${voteAll?"vote-all":""}" data-date="${k}">
+      <span class="num">${d}</span>${k===tk ? '<span class="today-badge">今日</span>' : ""}${chips}${more}${voteMark}
     </button>`;
   }
   $("calArea").innerHTML = `
@@ -969,6 +1027,123 @@ function renderSettings(){
   });
 }
 
+/* ===== 撮影日の○×投票 ===== */
+/* 保存は events コレクション内の特別ドキュメント __vote_YYYY-MM-DD（kind:"vote"）。
+   vote0/vote1/vote2 に "o" / "x" / null を持ち、タップごとにその人の欄だけ更新する。 */
+let voteDateInput = "", voteErr = "", voteDeleteConfirm = null, voteBusy = false;
+
+function renderVotes(){
+  const area = $("voteArea");
+  const cards = votes.map(v => {
+    const {m,d,date} = parseKey(v.date);
+    const allOk = v.marks.every(mk => mk === "o");
+    const delBtn = voteDeleteConfirm === v.date
+      ? `<button type="button" class="vote-del-confirm" data-vote-del-confirm="${esc(v.date)}">本当に消す</button>
+         <button type="button" class="vote-del" data-vote-del-cancel>やめる</button>`
+      : `<button type="button" class="vote-del" data-vote-del="${esc(v.date)}">候補を消す</button>`;
+    const cols = members.map((mem,i) => {
+      const mk = v.marks[i];
+      const state = mk === "o" ? "○ 出られる" : mk === "x" ? "× 出られない" : "未回答";
+      return `<div class="vote-col" style="--c:${esc(mem.color)}">
+        <span class="vote-name mincho">${esc(mem.name)}</span>
+        <div class="vote-btns">
+          <button type="button" class="vote-btn ok ${mk==="o"?"on":""}" data-vote="${esc(v.date)}:${i}:o"
+            aria-label="${esc(mem.name)}は${m}月${d}日に出られる" aria-pressed="${mk==="o"}">○</button>
+          <button type="button" class="vote-btn ng ${mk==="x"?"on":""}" data-vote="${esc(v.date)}:${i}:x"
+            aria-label="${esc(mem.name)}は${m}月${d}日に出られない" aria-pressed="${mk==="x"}">×</button>
+        </div>
+        <div class="vote-state">${state}</div>
+      </div>`;
+    }).join("");
+    return `<div class="vote-card ${allOk?"all-ok":""}">
+      <div class="vote-head">
+        <span class="vote-date mincho">${m}月${d}日（${DOW[date.getDay()]}）</span>
+        ${allOk ? `<span class="vote-all-badge">全員○</span>` : ""}
+        ${delBtn}
+      </div>
+      <div class="vote-grid">${cols}</div>
+    </div>`;
+  }).join("");
+  area.innerHTML = `
+    <div class="vote-add">
+      <input type="date" id="voteDate" value="${esc(voteDateInput)}" aria-label="撮影候補日">
+      <button type="button" class="vote-add-btn" id="voteAddBtn">候補日を追加</button>
+    </div>
+    <div class="vote-err" id="voteErr">${esc(voteErr)}</div>
+    ${votes.length ? cards : `<div class="vote-empty">まだ候補日がありません。<br>日付を選んで最初の候補日を追加しましょう。</div>`}
+    <div class="vote-hint">○か×をタップで回答。同じ印をもう一度タップすると未回答に戻ります。</div>`;
+  const dateInput = $("voteDate");
+  dateInput.addEventListener("input", () => { voteDateInput = dateInput.value; });
+  dateInput.addEventListener("change", () => { voteDateInput = dateInput.value; });
+  $("voteAddBtn").onclick = addVoteCandidate;
+  area.querySelectorAll("[data-vote]").forEach(b => b.onclick = () => {
+    const [dateKey, slot, mark] = b.dataset.vote.split(":");
+    toggleVote(dateKey, Number(slot), mark);
+  });
+  area.querySelectorAll("[data-vote-del]").forEach(b => b.onclick = () => {
+    voteDeleteConfirm = b.dataset.voteDel; renderVotes();
+  });
+  area.querySelectorAll("[data-vote-del-cancel]").forEach(b => b.onclick = () => {
+    voteDeleteConfirm = null; renderVotes();
+  });
+  area.querySelectorAll("[data-vote-del-confirm]").forEach(b => b.onclick = async () => {
+    if(voteBusy) return;
+    voteBusy = true;
+    try{
+      await deleteDoc(doc(db,"events",`__vote_${b.dataset.voteDelConfirm}`));
+      voteDeleteConfirm = null; voteErr = "";
+    }catch(err){
+      console.error(err);
+      voteErr = "候補日を消せませんでした。通信状態を確認してください。";
+      renderVotes();
+    }finally{ voteBusy = false; }
+  });
+}
+
+async function addVoteCandidate(){
+  if(voteBusy) return;
+  const dateKey = voteDateInput;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)){
+    voteErr = "候補日を選んでください。"; renderVotes(); return;
+  }
+  if(votes.some(v => v.date === dateKey)){
+    voteErr = "その日はもう候補に入っています。"; renderVotes(); return;
+  }
+  voteBusy = true;
+  const btn = $("voteAddBtn");
+  if(btn) btn.disabled = true;
+  try{
+    await setDoc(doc(db,"events",`__vote_${dateKey}`),
+      { kind:"vote", date:dateKey }, { merge:true });
+    voteErr = ""; voteDateInput = "";
+  }catch(err){
+    console.error(err);
+    voteErr = "候補日を追加できませんでした。通信状態を確認してください。";
+    renderVotes();
+  }finally{
+    voteBusy = false;
+    const b = $("voteAddBtn");
+    if(b) b.disabled = false;
+  }
+}
+
+async function toggleVote(dateKey, slot, mark){
+  if(voteBusy) return;
+  const cur = votes.find(v => v.date === dateKey);
+  if(!cur) return;
+  const next = cur.marks[slot] === mark ? null : mark;
+  voteBusy = true;
+  try{
+    await setDoc(doc(db,"events",`__vote_${dateKey}`),
+      { kind:"vote", date:dateKey, [`vote${slot}`]:next }, { merge:true });
+    voteErr = "";
+  }catch(err){
+    console.error(err);
+    voteErr = "投票を保存できませんでした。通信状態を確認してください。";
+    renderVotes();
+  }finally{ voteBusy = false; }
+}
+
 /* ===== これからの予定 ===== */
 function renderUpcoming(){
   const tk = todayKey();
@@ -998,7 +1173,7 @@ function renderUpcoming(){
     openDay(e.date);
   });
 }
-function renderAll(){ renderFrame(); renderSettings(); renderUpcoming(); renderCalendar(); }
+function renderAll(){ renderFrame(); renderSettings(); renderUpcoming(); renderVotes(); renderCalendar(); }
 
 /* ===== Firestore 購読 ===== */
 onSnapshot(collection(db, "events"), snap => {
@@ -1013,7 +1188,14 @@ onSnapshot(collection(db, "events"), snap => {
     about: docs.find(d => d.id === "__settings_about")?.text || "",
     chars: [0,1,2].map(i => docs.find(d => d.id === `__settings_char_${i}`)?.text || ""),
   };
-  events = docs.filter(d => d.kind !== "member" && d.kind !== "settings" && !d.id.startsWith("__"))
+  votes = docs
+    .filter(d => d.kind === "vote" && /^\d{4}-\d{2}-\d{2}$/.test(d.date || ""))
+    .map(d => ({
+      id:d.id, date:d.date,
+      marks:[0,1,2].map(i => (d[`vote${i}`] === "o" || d[`vote${i}`] === "x") ? d[`vote${i}`] : null),
+    }))
+    .sort((a,b) => a.date.localeCompare(b.date));
+  events = docs.filter(d => d.kind !== "member" && d.kind !== "settings" && d.kind !== "vote" && !d.id.startsWith("__"))
     .map(normalizeEvent).filter(e => e.date);
   loaded = true; loadError = false;
   renderAll();
@@ -1246,7 +1428,6 @@ $("mSave").onclick = async () => {
 };
 $("memberForm").onsubmit = e => { e.preventDefault(); $("mSave").click(); };
 
-renderEntrance();
 renderAll();
 </script>
 </body>

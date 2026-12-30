@@ -282,8 +282,9 @@ body.intro-locked{overflow:hidden}
 .mansion-svg .door>path:first-child{fill:#33200f;stroke:#c9a45c;stroke-width:1.8}
 .mansion-svg .door-panel{fill:none;stroke:#8a6428;stroke-width:1.4}
 .mansion-svg .door-knob{fill:#ecd29a}
-.mansion-svg .door-l{transform:matrix(.12,.12,0,1,227.04,-30.96);filter:brightness(.55)}
-.mansion-svg .door-r{transform:matrix(.12,-.12,0,1,300.96,41.04);filter:brightness(.55)}
+.mansion-svg .door>path{vector-effect:non-scaling-stroke}
+.mansion-svg .door-l{transform:matrix(.14,0,0,1,221.88,0);filter:brightness(.55)}
+.mansion-svg .door-r{transform:matrix(.14,0,0,1,294.12,0);filter:brightness(.55)}
 .mansion-svg .steps{stroke:#4a3d63;stroke-width:5;stroke-linecap:round}
 .mansion-svg .lamp-glow{fill:#f6c453;opacity:.45;animation:lamp-flicker 3.1s ease-in-out infinite}
 .mansion-svg .lamp-post{fill:#171126}
@@ -323,10 +324,10 @@ body.intro-locked{overflow:hidden}
 .intro-overlay.playing .lamp-l .lamp-glow{animation:lamp-in .5s ease .62s both,lamp-flicker 3.1s ease-in-out 1.12s infinite}
 .intro-overlay.playing .lamp-r .lamp-glow{animation:lamp-in .5s ease .78s both,lamp-flicker 3.1s ease-in-out 1.28s infinite}
 @keyframes lamp-in{from{opacity:0}to{opacity:.45}}
-.intro-overlay.playing .door-l{animation:door-open-l 1.25s cubic-bezier(.6,0,.3,1) .75s both}
-.intro-overlay.playing .door-r{animation:door-open-r 1.25s cubic-bezier(.6,0,.3,1) .85s both}
-@keyframes door-open-l{0%{transform:matrix(1,0,0,1,0,0);filter:brightness(1)}18%{transform:matrix(.96,.012,0,1,10.32,-3.1);filter:brightness(.97)}55%{transform:matrix(.55,.07,0,1,116.1,-18.06);filter:brightness(.8)}100%{transform:matrix(.12,.12,0,1,227.04,-30.96);filter:brightness(.55)}}
-@keyframes door-open-r{0%{transform:matrix(1,0,0,1,0,0);filter:brightness(1)}18%{transform:matrix(.96,-.012,0,1,13.68,4.1);filter:brightness(.97)}55%{transform:matrix(.55,-.07,0,1,153.9,23.94);filter:brightness(.8)}100%{transform:matrix(.12,-.12,0,1,300.96,41.04);filter:brightness(.55)}}
+.intro-overlay.playing .door-l{animation:door-open-l 1.25s cubic-bezier(.45,0,.25,1) .78s both}
+.intro-overlay.playing .door-r{animation:door-open-r 1.25s cubic-bezier(.45,0,.25,1) .78s both}
+@keyframes door-open-l{0%{transform:matrix(1,0,0,1,0,0);filter:brightness(1)}35%{transform:matrix(.62,0,0,1,98.04,0);filter:brightness(.88)}70%{transform:matrix(.3,0,0,1,180.6,0);filter:brightness(.7)}100%{transform:matrix(.14,0,0,1,221.88,0);filter:brightness(.55)}}
+@keyframes door-open-r{0%{transform:matrix(1,0,0,1,0,0);filter:brightness(1)}35%{transform:matrix(.62,0,0,1,129.96,0);filter:brightness(.88)}70%{transform:matrix(.3,0,0,1,239.4,0);filter:brightness(.7)}100%{transform:matrix(.14,0,0,1,294.12,0);filter:brightness(.55)}}
 .intro-overlay.playing .door-light{animation:doorlight-in .9s ease .8s both}
 @keyframes doorlight-in{from{opacity:0}to{opacity:1}}
 .intro-overlay.playing .floor-light{animation:floorlight-in .85s ease .95s both}
@@ -479,8 +480,8 @@ body.page-revealed .cal-section.reveal{transition-delay:.24s}
     <rect class="win-sill" x="463" y="434" width="42" height="4" rx="2"/>
   <!-- 扉の光・床の光 -->
   <polygon class="floor-light" points="260,490 340,490 414,520 186,520" fill="url(#intro-floorlight)"/>
-  <path class="door-frame" d="M248 490 L248 352 Q300 306 352 352 L352 490 Z"/>
-  <path class="door-light" d="M258 490 L258 358 Q300 320 342 358 L342 490 Z" fill="url(#intro-doorlight)"/>
+  <path class="door-frame" d="M248 490 L248 366 Q248 342 300 342 Q352 342 352 366 L352 490 Z"/>
+  <path class="door-light" d="M258 490 L258 372 Q258 352 300 352 Q342 352 342 372 L342 490 Z" fill="url(#intro-doorlight)"/>
   <!-- 扉上の銘板 -->
   <g class="plaque">
     <rect x="252" y="314" width="96" height="24" rx="3"/>
@@ -488,13 +489,13 @@ body.page-revealed .cal-section.reveal{transition-delay:.24s}
   </g>
   <!-- 両開きの扉（外側ヒンジ） -->
   <g class="door door-l">
-    <path d="M258 490 L258 358 Q279 336 300 328 L300 490 Z"/>
-    <path class="door-panel" d="M268 478 L268 366 Q282 350 291 345 L291 478 Z"/>
+    <path d="M258 490 L258 372 Q258 352 300 352 L300 490 Z"/>
+    <path class="door-panel" d="M268 478 L268 376 Q268 362 291 362 L291 478 Z"/>
     <circle class="door-knob" cx="292" cy="432" r="4.6"/>
   </g>
   <g class="door door-r">
-    <path d="M342 490 L342 358 Q321 336 300 328 L300 490 Z"/>
-    <path class="door-panel" d="M332 478 L332 366 Q318 350 309 345 L309 478 Z"/>
+    <path d="M342 490 L342 372 Q342 352 300 352 L300 490 Z"/>
+    <path class="door-panel" d="M332 478 L332 376 Q332 362 309 362 L309 478 Z"/>
     <circle class="door-knob" cx="308" cy="432" r="4.6"/>
   </g>
   <path class="steps" d="M240 490 H360 M228 500 H372"/>
@@ -617,8 +618,8 @@ body.page-revealed .cal-section.reveal{transition-delay:.24s}
     <rect class="win-sill" x="463" y="434" width="42" height="4" rx="2"/>
   <!-- 扉の光・床の光 -->
   <polygon class="floor-light" points="260,490 340,490 414,520 186,520" fill="url(#hero-floorlight)"/>
-  <path class="door-frame" d="M248 490 L248 352 Q300 306 352 352 L352 490 Z"/>
-  <path class="door-light" d="M258 490 L258 358 Q300 320 342 358 L342 490 Z" fill="url(#hero-doorlight)"/>
+  <path class="door-frame" d="M248 490 L248 366 Q248 342 300 342 Q352 342 352 366 L352 490 Z"/>
+  <path class="door-light" d="M258 490 L258 372 Q258 352 300 352 Q342 352 342 372 L342 490 Z" fill="url(#hero-doorlight)"/>
   <!-- 扉上の銘板 -->
   <g class="plaque">
     <rect x="252" y="314" width="96" height="24" rx="3"/>
@@ -626,13 +627,13 @@ body.page-revealed .cal-section.reveal{transition-delay:.24s}
   </g>
   <!-- 両開きの扉（外側ヒンジ） -->
   <g class="door door-l">
-    <path d="M258 490 L258 358 Q279 336 300 328 L300 490 Z"/>
-    <path class="door-panel" d="M268 478 L268 366 Q282 350 291 345 L291 478 Z"/>
+    <path d="M258 490 L258 372 Q258 352 300 352 L300 490 Z"/>
+    <path class="door-panel" d="M268 478 L268 376 Q268 362 291 362 L291 478 Z"/>
     <circle class="door-knob" cx="292" cy="432" r="4.6"/>
   </g>
   <g class="door door-r">
-    <path d="M342 490 L342 358 Q321 336 300 328 L300 490 Z"/>
-    <path class="door-panel" d="M332 478 L332 366 Q318 350 309 345 L309 478 Z"/>
+    <path d="M342 490 L342 372 Q342 352 300 352 L300 490 Z"/>
+    <path class="door-panel" d="M332 478 L332 376 Q332 362 309 362 L309 478 Z"/>
     <circle class="door-knob" cx="308" cy="432" r="4.6"/>
   </g>
   <path class="steps" d="M240 490 H360 M228 500 H372"/>

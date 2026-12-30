@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>おばけ研究所 〜今月のシフト〜</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Old+Mincho:wght@700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -20,7 +18,7 @@ body{
     repeating-linear-gradient(-45deg, rgba(201,164,92,.045) 0 1px, transparent 1px 26px),
     linear-gradient(180deg,#1b1429 0%,#14101f 55%,#100c1a 100%);
 }
-.mincho{font-family:"Zen Old Mincho","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif}
+.mincho{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","MS PMincho","MS Mincho",serif}
 .wrap{max-width:672px;margin:0 auto;padding:16px 12px 40px}
 @media(min-width:640px){.wrap{padding-left:20px;padding-right:20px}}
 
@@ -259,54 +257,115 @@ h1{
 }
 .member-note{font-size:12px;color:#9a8c6d;line-height:1.7;margin-top:12px}
 
-/* ===== 館の入口 ===== */
-.entrance{position:relative;margin-bottom:22px;border-radius:6px;overflow:hidden;cursor:pointer;
+/* ===== 館の入口（全画面オーバーレイ＋静止ヒーロー） ===== */
+body.intro-locked{overflow:hidden}
+.hero{position:relative}
+.hero-mansion{position:relative;border-radius:6px;overflow:hidden;
   border:1px solid rgba(201,164,92,.5);box-shadow:0 24px 60px rgba(0,0,0,.7),inset 0 0 80px rgba(0,0,0,.5);
   background:linear-gradient(180deg,#0b0820 0%,#181233 55%,#100c1a 100%)}
-.entrance svg{display:block;width:100%;height:auto}
-.entrance .win{fill:#241d3d;transition:fill .5s}
-.entrance .win-glow{opacity:0;transition:opacity .5s}
-.intro-playing .entrance .win{animation:winlight .6s ease forwards}
-.intro-playing .entrance .win-glow{animation:winglow .6s ease forwards}
-.intro-playing .entrance .w1{animation-delay:.35s}.intro-playing .entrance .w2{animation-delay:.6s}
-.intro-playing .entrance .w3{animation-delay:.85s}.intro-playing .entrance .w4{animation-delay:1.1s}
-.intro-playing .entrance .w5{animation-delay:1.3s}
-@keyframes winlight{to{fill:#f6c453}}
-@keyframes winglow{to{opacity:.85}}
-.entrance .door-l,.entrance .door-r{transform-box:fill-box;transition:transform 1.1s cubic-bezier(.6,0,.3,1)}
-.entrance .door-l{transform-origin:right center}
-.entrance .door-r{transform-origin:left center}
-.intro-playing .entrance .door-l{animation:doorl 1.2s cubic-bezier(.6,0,.3,1) 1.55s forwards}
-.intro-playing .entrance .door-r{animation:doorr 1.2s cubic-bezier(.6,0,.3,1) 1.55s forwards}
-@keyframes doorl{to{transform:perspective(300px) rotateY(-72deg)}}
-@keyframes doorr{to{transform:perspective(300px) rotateY(72deg)}}
-.entrance .spill{opacity:0}
-.intro-playing .entrance .spill{animation:spill 1.2s ease 1.7s forwards}
-@keyframes spill{to{opacity:.9}}
-.entrance-title{position:absolute;left:0;right:0;top:7%;text-align:center;opacity:0;pointer-events:none;padding:0 12px}
-.intro-playing .entrance-title{animation:etitle 1s ease 2.35s forwards}
-@keyframes etitle{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-.entrance-title h1{font-size:38px}
-@media(min-width:640px){.entrance-title h1{font-size:50px}}
-.entrance-title .sub{margin-top:6px}
-.intro-done .entrance .win{fill:#f6c453}
-.intro-done .entrance .win-glow{opacity:.85}
-.intro-done .entrance .door-l{transform:perspective(300px) rotateY(-72deg)}
-.intro-done .entrance .door-r{transform:perspective(300px) rotateY(72deg)}
-.intro-done .entrance .spill{opacity:.9}
-.intro-done .entrance-title{opacity:1}
-.replay-row{text-align:center;margin:-8px 0 18px}
-.replay-btn{font:inherit;font-size:12px;cursor:pointer;color:#ecd29a;background:rgba(10,6,18,.4);
-  border:1px solid #c9a45c66;border-radius:999px;padding:6px 18px;letter-spacing:.12em}
+.mansion-svg{display:block;width:100%;height:auto}
+.mansion-svg .star{fill:#f2ead8;opacity:.75;animation:star-twinkle 2.8s ease-in-out infinite alternate}
+@keyframes star-twinkle{from{opacity:.25}to{opacity:.95}}
+.mansion-svg .dead-tree{stroke:#0d0a18;stroke-width:7}
+.mansion-svg .building rect,.mansion-svg .building path{stroke:#0d0a18;stroke-width:2}
+.mansion-svg .roof-line{fill:none;stroke:#c9a45c;stroke-width:2.4}
+.mansion-svg .wall-line{stroke:rgba(13,10,24,.45);stroke-width:1.6}
+.mansion-svg .win{fill:#f6c453;stroke:#c9a45c;stroke-width:1.7}
+.mansion-svg .win-bar{fill:none;stroke:#7d5f2a;stroke-width:1.3}
+.mansion-svg .win-sill{fill:#171126;stroke:#c9a45c;stroke-width:.8}
+.mansion-svg .win-glow{fill:#f6c453;opacity:.5}
+.mansion-svg .door-frame{fill:#120d22;stroke:#c9a45c;stroke-width:2.8}
+.mansion-svg .door-light{opacity:1}
+.mansion-svg .floor-light{opacity:.6;transform-box:fill-box;transform-origin:50% 0}
+.mansion-svg .plaque rect{fill:#171126;stroke:#c9a45c;stroke-width:1.6}
+.mansion-svg .plaque text{fill:#ecd29a;font-size:12px;letter-spacing:.12em;font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif}
+.mansion-svg .door{transform-box:fill-box}
+.mansion-svg .door>path:first-child{fill:#33200f;stroke:#c9a45c;stroke-width:1.8}
+.mansion-svg .door-panel{fill:none;stroke:#8a6428;stroke-width:1.4}
+.mansion-svg .door-knob{fill:#ecd29a}
+.mansion-svg .door-l{transform-origin:0% 50%;transform:scaleX(.07);filter:brightness(.5)}
+.mansion-svg .door-r{transform-origin:100% 50%;transform:scaleX(.07);filter:brightness(.5)}
+.mansion-svg .steps{stroke:#4a3d63;stroke-width:5;stroke-linecap:round}
+.mansion-svg .lamp-glow{fill:#f6c453;opacity:.45;animation:lamp-flicker 3.1s ease-in-out infinite}
+.mansion-svg .lamp-post{fill:#171126}
+.mansion-svg .lamp-box{fill:#241b38;stroke:#c9a45c;stroke-width:1.6}
+.mansion-svg .lamp-core{fill:#ffe9a8}
+@keyframes lamp-flicker{0%,100%{opacity:.42}38%{opacity:.58}62%{opacity:.36}82%{opacity:.52}}
+.mansion-svg .fence{fill:#4a3d63}
+.hero-title{position:absolute;left:0;right:0;top:5%;text-align:center;pointer-events:none;padding:0 12px}
+.hero-title h1{font-size:38px}
+@media(min-width:640px){.hero-title h1{font-size:50px}}
+.hero-title .sub{margin-top:6px}
+.replay-btn{position:absolute;left:12px;bottom:104px;z-index:4;font:inherit;font-size:12px;cursor:pointer;color:#ecd29a;
+  background:rgba(10,6,18,.55);border:1px solid #c9a45c88;border-radius:999px;padding:7px 16px;letter-spacing:.1em}
 .replay-btn:active{transform:scale(.96)}
-.reveal{opacity:0;transform:translateY(18px)}
-.intro-playing .reveal{animation:reveal .9s ease 3s forwards}
-.intro-done .reveal{opacity:1;transform:none}
-@keyframes reveal{to{opacity:1;transform:none}}
+.frame{margin-top:-92px;z-index:3;padding-top:18px;background:linear-gradient(160deg,rgba(43,33,64,.94),rgba(30,23,48,.94) 55%,rgba(36,27,56,.94))}
+.frame .title-row h1{font-size:28px}
+.frame .sisters{margin-top:16px}
+@media(min-width:640px){.frame{margin-top:-118px}.replay-btn{bottom:132px}}
+
+/* オーバーレイ */
+.intro-overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;cursor:pointer;
+  background:radial-gradient(ellipse 80% 55% at 50% 42%,#1d1740 0%,#0b0820 62%,#070512 100%)}
+.intro-overlay[hidden]{display:none}
+.intro-overlay.leaving{opacity:0;pointer-events:none;transition:opacity .65s ease}
+.intro-overlay.skipping{opacity:0;pointer-events:none;transition:opacity .38s ease}
+.intro-stage{position:relative;width:min(680px,100vw,114dvh)}
+.intro-mansion{transform-origin:50% 58%}
+.intro-overlay.playing .intro-mansion{animation:mansion-zoom 2.85s cubic-bezier(.22,.61,.36,1) both}
+@keyframes mansion-zoom{from{transform:scale(.94)}to{transform:scale(1.04)}}
+.intro-overlay.playing .win{animation:winlight .45s ease both}
+.intro-overlay.playing .win-glow{animation:winglow .45s ease both}
+.intro-overlay.playing .w1{animation-delay:.15s}.intro-overlay.playing .w2{animation-delay:.24s}
+.intro-overlay.playing .w3{animation-delay:.33s}.intro-overlay.playing .w4{animation-delay:.42s}
+.intro-overlay.playing .w5{animation-delay:.51s}.intro-overlay.playing .w6{animation-delay:.60s}
+.intro-overlay.playing .w7{animation-delay:.69s}.intro-overlay.playing .w8{animation-delay:.78s}
+.intro-overlay.playing .w9{animation-delay:.87s}.intro-overlay.playing .w10{animation-delay:.96s}
+.intro-overlay.playing .round-win,.intro-overlay.playing .round-glow{animation-delay:1.05s}
+@keyframes winlight{from{fill:#241d3d}to{fill:#f6c453}}
+@keyframes winglow{from{opacity:0}to{opacity:.5}}
+.intro-overlay.playing .lamp-l .lamp-glow{animation:lamp-in .5s ease .62s both,lamp-flicker 3.1s ease-in-out 1.12s infinite}
+.intro-overlay.playing .lamp-r .lamp-glow{animation:lamp-in .5s ease .78s both,lamp-flicker 3.1s ease-in-out 1.28s infinite}
+@keyframes lamp-in{from{opacity:0}to{opacity:.45}}
+.intro-overlay.playing .door-l{animation:door-open-l 1.25s cubic-bezier(.6,0,.3,1) .75s both}
+.intro-overlay.playing .door-r{animation:door-open-r 1.25s cubic-bezier(.6,0,.3,1) .85s both}
+@keyframes door-open-l{0%{transform:scaleX(1);filter:brightness(1)}18%{transform:scaleX(.94);filter:brightness(.96)}100%{transform:scaleX(.07);filter:brightness(.5)}}
+@keyframes door-open-r{0%{transform:scaleX(1);filter:brightness(1)}18%{transform:scaleX(.94);filter:brightness(.96)}100%{transform:scaleX(.07);filter:brightness(.5)}}
+.intro-overlay.playing .door-light{animation:doorlight-in .9s ease .8s both}
+@keyframes doorlight-in{from{opacity:0}to{opacity:1}}
+.intro-overlay.playing .floor-light{animation:floorlight-in .85s ease .95s both}
+@keyframes floorlight-in{from{opacity:0;transform:scaleY(0)}to{opacity:.6;transform:scaleY(1)}}
+.intro-title{position:absolute;left:0;right:0;top:52%;text-align:center;pointer-events:none;padding:0 16px;opacity:0}
+.intro-overlay.playing .intro-title{animation:intro-title-in .75s cubic-bezier(.22,.61,.36,1) 1.35s both}
+@keyframes intro-title-in{
+  from{opacity:0;transform:translateY(22px);filter:blur(7px)}
+  to{opacity:1;transform:none;filter:none}}
+.intro-overlay.playing .intro-title h1{animation:intro-title-spacing .75s cubic-bezier(.22,.61,.36,1) 1.35s both}
+@keyframes intro-title-spacing{
+  from{letter-spacing:.34em;text-indent:.34em}
+  to{letter-spacing:.14em;text-indent:.14em}}
+.intro-title h1{font-size:42px}
+@media(min-width:640px){.intro-title h1{font-size:56px}}
+.intro-title p{margin:8px 0 0;color:#ecd29a;font-size:15px;letter-spacing:.24em;text-indent:.24em;
+  text-shadow:0 0 16px rgba(236,210,154,.5),0 2px 6px rgba(0,0,0,.8)}
+.intro-hint{position:absolute;left:0;right:0;bottom:-8px;text-align:center;color:#d8c491;font-size:12px;
+  letter-spacing:.34em;text-indent:.34em;pointer-events:none;opacity:0}
+.intro-overlay.playing .intro-hint{animation:hint-in .6s ease .4s both,hint-blink 1.4s ease-in-out 1s infinite}
+@keyframes hint-in{from{opacity:0}to{opacity:.85}}
+@keyframes hint-blink{0%,100%{opacity:.85}50%{opacity:.3}}
+
+/* 本文の浮上 */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
+body.page-revealed .reveal{opacity:1;transform:none}
+body.page-revealed .settings.reveal{transition-delay:.08s}
+body.page-revealed .upcoming.reveal{transition-delay:.16s}
+body.page-revealed .cal-section.reveal{transition-delay:.24s}
+
 @media(prefers-reduced-motion:reduce){
-  .reveal{opacity:1;transform:none}
-  .entrance .win{fill:#f6c453}.entrance .win-glow,.entrance .spill{opacity:.9}
-  .entrance-title{opacity:1}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .intro-overlay{display:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .mansion-svg .star,.mansion-svg .lamp-glow,.candle .flame{animation:none!important}
 }
 
 /* ===== 設定資料室 ===== */
@@ -328,10 +387,282 @@ h1{
 .cal-section{margin-top:36px}
 </style>
 </head>
-<body class="intro-playing">
+<body class="intro-locked">
+<div class="intro-overlay playing" id="introOverlay" role="button" tabindex="0" aria-label="おばけ研究所の入口。タップで入館">
+  <div class="intro-stage">
+    <div class="intro-mansion"><svg class="mansion-svg" viewBox="0 0 600 520" role="img" aria-label="夜のおばけ研究所" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="intro-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#09071c"/><stop offset=".55" stop-color="#1b1540"/><stop offset="1" stop-color="#241b38"/>
+    </linearGradient>
+    <linearGradient id="intro-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d3160"/><stop offset="1" stop-color="#211a33"/>
+    </linearGradient>
+    <linearGradient id="intro-tower" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2b2147"/><stop offset=".5" stop-color="#403465"/><stop offset="1" stop-color="#241b3d"/>
+    </linearGradient>
+    <linearGradient id="intro-roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#120d26"/><stop offset="1" stop-color="#2e2450"/>
+    </linearGradient>
+    <radialGradient id="intro-doorlight" cx=".5" cy=".42" r=".72">
+      <stop offset="0" stop-color="#fff8e2"/><stop offset=".45" stop-color="#f9d976"/><stop offset=".8" stop-color="#e79a3c"/><stop offset="1" stop-color="#b96a24"/>
+    </radialGradient>
+    <radialGradient id="intro-halo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f4ecd9" stop-opacity=".5"/><stop offset=".55" stop-color="#f4ecd9" stop-opacity=".16"/><stop offset="1" stop-color="#f4ecd9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="intro-floorlight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f9d976" stop-opacity=".85"/><stop offset="1" stop-color="#f6c453" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="520" fill="url(#intro-sky)"/>
+  <circle class="star" style="animation-delay:0.00s" cx="36" cy="42" r="1.9"/><circle class="star" style="animation-delay:0.37s" cx="84" cy="88" r="1.2"/><circle class="star" style="animation-delay:0.74s" cx="132" cy="30" r="1.2"/><circle class="star" style="animation-delay:1.11s" cx="188" cy="64" r="1.9"/><circle class="star" style="animation-delay:1.48s" cx="246" cy="34" r="1.2"/><circle class="star" style="animation-delay:1.85s" cx="318" cy="52" r="1.2"/><circle class="star" style="animation-delay:2.22s" cx="392" cy="28" r="1.9"/><circle class="star" style="animation-delay:2.59s" cx="452" cy="70" r="1.2"/><circle class="star" style="animation-delay:2.96s" cx="548" cy="120" r="1.2"/><circle class="star" style="animation-delay:3.33s" cx="566" cy="36" r="1.9"/><circle class="star" style="animation-delay:3.70s" cx="108" cy="128" r="1.2"/><circle class="star" style="animation-delay:4.07s" cx="500" cy="150" r="1.2"/>
+  <circle cx="508" cy="74" r="72" fill="url(#intro-halo)"/>
+  <circle cx="508" cy="74" r="34" fill="#f4ecd9"/>
+  <circle cx="496" cy="64" r="6" fill="#e2d3b2" opacity=".7"/><circle cx="520" cy="86" r="4.5" fill="#e2d3b2" opacity=".6"/><circle cx="514" cy="58" r="3" fill="#e2d3b2" opacity=".55"/>
+  <!-- 枯れ木 -->
+  <g class="dead-tree" fill="none" stroke-linecap="round">
+    <path d="M44 492 C50 430 46 386 34 338 M42 408 C28 388 16 378 4 372 M44 382 C58 362 72 352 88 348 M38 350 C30 330 20 318 8 310 M40 360 C52 342 64 332 78 326"/>
+    <path d="M556 492 C550 430 554 386 566 338 M558 408 C572 388 584 378 596 372 M556 382 C542 362 528 352 512 348 M562 350 C570 330 580 318 592 310 M560 360 C548 342 536 332 522 326"/>
+  </g>
+  <ellipse cx="300" cy="500" rx="300" ry="30" fill="#0c0918"/>
+  <!-- 左右の塔 -->
+  <g class="building">
+    <rect x="70" y="196" width="92" height="294" fill="url(#intro-tower)"/>
+    <rect x="438" y="196" width="92" height="294" fill="url(#intro-tower)"/>
+    <path d="M58 202 L116 92 L174 202 Z" fill="url(#intro-roof)"/>
+    <path d="M426 202 L484 92 L542 202 Z" fill="url(#intro-roof)"/>
+    <path class="roof-line" d="M58 202 L116 92 L174 202 M426 202 L484 92 L542 202"/>
+    <rect x="113.5" y="58" width="5" height="40" fill="#c9a45c"/><rect x="481.5" y="58" width="5" height="40" fill="#c9a45c"/>
+    <circle cx="116" cy="52" r="6" fill="#ecd29a"/><circle cx="484" cy="52" r="6" fill="#ecd29a"/>
+    <path class="wall-line" d="M70 286 H162 M70 366 H162 M438 286 H530 M438 366 H530"/>
+  </g>
+  <!-- 本館 -->
+  <g class="building">
+    <rect x="150" y="228" width="300" height="262" fill="url(#intro-wall)"/>
+    <path d="M132 234 L300 118 L468 234 Z" fill="url(#intro-roof)"/>
+    <path class="roof-line" d="M132 234 L300 118 L468 234"/>
+    <path class="wall-line" d="M150 326 H450 M150 420 H450"/>
+    <rect x="296" y="92" width="8" height="34" fill="#171126"/><circle cx="300" cy="88" r="6" fill="#ecd29a"/>
+  </g>
+  <!-- 丸窓 -->
+  <ellipse class="win-glow round-glow" cx="300" cy="190" rx="34" ry="34"/>
+  <circle class="win round-win" cx="300" cy="190" r="19"/>
+  <path class="win-bar" d="M300 171 V209 M281 190 H319 M287 177 L313 203 M313 177 L287 203"/>
+  <circle cx="300" cy="190" r="19" fill="none" stroke="#c9a45c" stroke-width="2.4"/>
+  <!-- 窓10枚 -->
+  <ellipse class="win-glow w1" cx="116.0" cy="248.0" rx="45.0" ry="37.44"/>
+    <path class="win w1" d="M98 274 L98 240.0 Q116.0 211.2 134 240.0 L134 274 Z"/>
+    <path class="win-bar" d="M116.0 223 L116.0 274 M99 250.6 L133 250.6"/>
+    <rect class="win-sill" x="95" y="274" width="42" height="4" rx="2"/><ellipse class="win-glow w2" cx="484.0" cy="248.0" rx="45.0" ry="37.44"/>
+    <path class="win w2" d="M466 274 L466 240.0 Q484.0 211.2 502 240.0 L502 274 Z"/>
+    <path class="win-bar" d="M484.0 223 L484.0 274 M467 250.6 L501 250.6"/>
+    <rect class="win-sill" x="463" y="274" width="42" height="4" rx="2"/><ellipse class="win-glow w3" cx="207.0" cy="281.0" rx="42.5" ry="41.76"/>
+    <path class="win w3" d="M190 310 L190 269.0 Q207.0 241.8 224 269.0 L224 310 Z"/>
+    <path class="win-bar" d="M207.0 253 L207.0 310 M191 283.9 L223 283.9"/>
+    <rect class="win-sill" x="187" y="310" width="40" height="4" rx="2"/><ellipse class="win-glow w4" cx="393.0" cy="281.0" rx="42.5" ry="41.76"/>
+    <path class="win w4" d="M376 310 L376 269.0 Q393.0 241.8 410 269.0 L410 310 Z"/>
+    <path class="win-bar" d="M393.0 253 L393.0 310 M377 283.9 L409 283.9"/>
+    <rect class="win-sill" x="373" y="310" width="40" height="4" rx="2"/><ellipse class="win-glow w5" cx="116.0" cy="328.0" rx="45.0" ry="37.44"/>
+    <path class="win w5" d="M98 354 L98 320.0 Q116.0 291.2 134 320.0 L134 354 Z"/>
+    <path class="win-bar" d="M116.0 303 L116.0 354 M99 330.6 L133 330.6"/>
+    <rect class="win-sill" x="95" y="354" width="42" height="4" rx="2"/><ellipse class="win-glow w6" cx="484.0" cy="328.0" rx="45.0" ry="37.44"/>
+    <path class="win w6" d="M466 354 L466 320.0 Q484.0 291.2 502 320.0 L502 354 Z"/>
+    <path class="win-bar" d="M484.0 303 L484.0 354 M467 330.6 L501 330.6"/>
+    <rect class="win-sill" x="463" y="354" width="42" height="4" rx="2"/><ellipse class="win-glow w7" cx="207.0" cy="375.0" rx="42.5" ry="38.879999999999995"/>
+    <path class="win w7" d="M190 402 L190 365.0 Q207.0 337.8 224 365.0 L224 402 Z"/>
+    <path class="win-bar" d="M207.0 349 L207.0 402 M191 377.7 L223 377.7"/>
+    <rect class="win-sill" x="187" y="402" width="40" height="4" rx="2"/><ellipse class="win-glow w8" cx="393.0" cy="375.0" rx="42.5" ry="38.879999999999995"/>
+    <path class="win w8" d="M376 402 L376 365.0 Q393.0 337.8 410 365.0 L410 402 Z"/>
+    <path class="win-bar" d="M393.0 349 L393.0 402 M377 377.7 L409 377.7"/>
+    <rect class="win-sill" x="373" y="402" width="40" height="4" rx="2"/><ellipse class="win-glow w9" cx="116.0" cy="408.0" rx="45.0" ry="37.44"/>
+    <path class="win w9" d="M98 434 L98 400.0 Q116.0 371.2 134 400.0 L134 434 Z"/>
+    <path class="win-bar" d="M116.0 383 L116.0 434 M99 410.6 L133 410.6"/>
+    <rect class="win-sill" x="95" y="434" width="42" height="4" rx="2"/><ellipse class="win-glow w10" cx="484.0" cy="408.0" rx="45.0" ry="37.44"/>
+    <path class="win w10" d="M466 434 L466 400.0 Q484.0 371.2 502 400.0 L502 434 Z"/>
+    <path class="win-bar" d="M484.0 383 L484.0 434 M467 410.6 L501 410.6"/>
+    <rect class="win-sill" x="463" y="434" width="42" height="4" rx="2"/>
+  <!-- 扉の光・床の光 -->
+  <polygon class="floor-light" points="260,490 340,490 414,520 186,520" fill="url(#intro-floorlight)"/>
+  <path class="door-frame" d="M248 490 L248 352 Q300 306 352 352 L352 490 Z"/>
+  <path class="door-light" d="M258 490 L258 358 Q300 320 342 358 L342 490 Z" fill="url(#intro-doorlight)"/>
+  <!-- 扉上の銘板 -->
+  <g class="plaque">
+    <rect x="252" y="314" width="96" height="24" rx="3"/>
+    <text x="300" y="330" text-anchor="middle">おばけ研究所</text>
+  </g>
+  <!-- 両開きの扉（外側ヒンジ） -->
+  <g class="door door-l">
+    <path d="M258 490 L258 358 Q279 336 300 328 L300 490 Z"/>
+    <path class="door-panel" d="M268 478 L268 366 Q282 350 291 345 L291 478 Z"/>
+    <circle class="door-knob" cx="292" cy="432" r="4.6"/>
+  </g>
+  <g class="door door-r">
+    <path d="M342 490 L342 358 Q321 336 300 328 L300 490 Z"/>
+    <path class="door-panel" d="M332 478 L332 366 Q318 350 309 345 L309 478 Z"/>
+    <circle class="door-knob" cx="308" cy="432" r="4.6"/>
+  </g>
+  <path class="steps" d="M240 490 H360 M228 500 H372"/>
+  <!-- 門灯 -->
+  <g class="gate-lamp lamp-l">
+    <circle class="lamp-glow" cx="234" cy="404" r="26"/>
+    <rect class="lamp-post" x="231" y="414" width="6" height="76"/>
+    <path class="lamp-box" d="M224 414 L234 392 L244 414 Z"/>
+    <circle class="lamp-core" cx="234" cy="406" r="5.5"/>
+  </g>
+  <g class="gate-lamp lamp-r">
+    <circle class="lamp-glow" cx="366" cy="404" r="26"/>
+    <rect class="lamp-post" x="363" y="414" width="6" height="76"/>
+    <path class="lamp-box" d="M356 414 L366 392 L376 414 Z"/>
+    <circle class="lamp-core" cx="366" cy="406" r="5.5"/>
+  </g>
+  <!-- 柵 -->
+  <g class="fence"><rect x="12" y="464" width="4" height="28"/><rect x="38" y="464" width="4" height="28"/><rect x="64" y="464" width="4" height="28"/><rect x="90" y="464" width="4" height="28"/><rect x="116" y="464" width="4" height="28"/><rect x="142" y="464" width="4" height="28"/><rect x="168" y="464" width="4" height="28"/><rect x="194" y="464" width="4" height="28"/><rect x="220" y="464" width="4" height="28"/><rect x="366" y="464" width="4" height="28"/><rect x="392" y="464" width="4" height="28"/><rect x="418" y="464" width="4" height="28"/><rect x="444" y="464" width="4" height="28"/><rect x="470" y="464" width="4" height="28"/><rect x="496" y="464" width="4" height="28"/><rect x="522" y="464" width="4" height="28"/><rect x="548" y="464" width="4" height="28"/><rect x="574" y="464" width="4" height="28"/><rect x="0" y="472" width="244" height="4"/><rect x="356" y="472" width="244" height="4"/></g>
+</svg></div>
+    <div class="intro-title">
+      <h1 class="mincho">おばけ研究所</h1>
+      <p class="mincho">〜槝三姉妹の館〜</p>
+      <p class="mincho">ようこそ、おばけ研究所へ</p>
+    </div>
+    <div class="intro-hint mincho">タップで入館</div>
+  </div>
+</div>
 <div class="wrap">
-  <section class="entrance" id="entrance" title="タップでスキップ" aria-label="おばけ研究所の館。タップで入口アニメーションをスキップ"></section>
-  <div class="replay-row"><button class="replay-btn" type="button" id="replayBtn">扉をもう一度開く</button></div>
+  <section class="hero" aria-label="おばけ研究所の館">
+    <div class="hero-mansion"><svg class="mansion-svg" viewBox="0 0 600 520" role="img" aria-label="夜のおばけ研究所" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="hero-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#09071c"/><stop offset=".55" stop-color="#1b1540"/><stop offset="1" stop-color="#241b38"/>
+    </linearGradient>
+    <linearGradient id="hero-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d3160"/><stop offset="1" stop-color="#211a33"/>
+    </linearGradient>
+    <linearGradient id="hero-tower" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2b2147"/><stop offset=".5" stop-color="#403465"/><stop offset="1" stop-color="#241b3d"/>
+    </linearGradient>
+    <linearGradient id="hero-roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#120d26"/><stop offset="1" stop-color="#2e2450"/>
+    </linearGradient>
+    <radialGradient id="hero-doorlight" cx=".5" cy=".42" r=".72">
+      <stop offset="0" stop-color="#fff8e2"/><stop offset=".45" stop-color="#f9d976"/><stop offset=".8" stop-color="#e79a3c"/><stop offset="1" stop-color="#b96a24"/>
+    </radialGradient>
+    <radialGradient id="hero-halo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f4ecd9" stop-opacity=".5"/><stop offset=".55" stop-color="#f4ecd9" stop-opacity=".16"/><stop offset="1" stop-color="#f4ecd9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hero-floorlight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f9d976" stop-opacity=".85"/><stop offset="1" stop-color="#f6c453" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="520" fill="url(#hero-sky)"/>
+  <circle class="star" style="animation-delay:0.00s" cx="36" cy="42" r="1.9"/><circle class="star" style="animation-delay:0.37s" cx="84" cy="88" r="1.2"/><circle class="star" style="animation-delay:0.74s" cx="132" cy="30" r="1.2"/><circle class="star" style="animation-delay:1.11s" cx="188" cy="64" r="1.9"/><circle class="star" style="animation-delay:1.48s" cx="246" cy="34" r="1.2"/><circle class="star" style="animation-delay:1.85s" cx="318" cy="52" r="1.2"/><circle class="star" style="animation-delay:2.22s" cx="392" cy="28" r="1.9"/><circle class="star" style="animation-delay:2.59s" cx="452" cy="70" r="1.2"/><circle class="star" style="animation-delay:2.96s" cx="548" cy="120" r="1.2"/><circle class="star" style="animation-delay:3.33s" cx="566" cy="36" r="1.9"/><circle class="star" style="animation-delay:3.70s" cx="108" cy="128" r="1.2"/><circle class="star" style="animation-delay:4.07s" cx="500" cy="150" r="1.2"/>
+  <circle cx="508" cy="74" r="72" fill="url(#hero-halo)"/>
+  <circle cx="508" cy="74" r="34" fill="#f4ecd9"/>
+  <circle cx="496" cy="64" r="6" fill="#e2d3b2" opacity=".7"/><circle cx="520" cy="86" r="4.5" fill="#e2d3b2" opacity=".6"/><circle cx="514" cy="58" r="3" fill="#e2d3b2" opacity=".55"/>
+  <!-- 枯れ木 -->
+  <g class="dead-tree" fill="none" stroke-linecap="round">
+    <path d="M44 492 C50 430 46 386 34 338 M42 408 C28 388 16 378 4 372 M44 382 C58 362 72 352 88 348 M38 350 C30 330 20 318 8 310 M40 360 C52 342 64 332 78 326"/>
+    <path d="M556 492 C550 430 554 386 566 338 M558 408 C572 388 584 378 596 372 M556 382 C542 362 528 352 512 348 M562 350 C570 330 580 318 592 310 M560 360 C548 342 536 332 522 326"/>
+  </g>
+  <ellipse cx="300" cy="500" rx="300" ry="30" fill="#0c0918"/>
+  <!-- 左右の塔 -->
+  <g class="building">
+    <rect x="70" y="196" width="92" height="294" fill="url(#hero-tower)"/>
+    <rect x="438" y="196" width="92" height="294" fill="url(#hero-tower)"/>
+    <path d="M58 202 L116 92 L174 202 Z" fill="url(#hero-roof)"/>
+    <path d="M426 202 L484 92 L542 202 Z" fill="url(#hero-roof)"/>
+    <path class="roof-line" d="M58 202 L116 92 L174 202 M426 202 L484 92 L542 202"/>
+    <rect x="113.5" y="58" width="5" height="40" fill="#c9a45c"/><rect x="481.5" y="58" width="5" height="40" fill="#c9a45c"/>
+    <circle cx="116" cy="52" r="6" fill="#ecd29a"/><circle cx="484" cy="52" r="6" fill="#ecd29a"/>
+    <path class="wall-line" d="M70 286 H162 M70 366 H162 M438 286 H530 M438 366 H530"/>
+  </g>
+  <!-- 本館 -->
+  <g class="building">
+    <rect x="150" y="228" width="300" height="262" fill="url(#hero-wall)"/>
+    <path d="M132 234 L300 118 L468 234 Z" fill="url(#hero-roof)"/>
+    <path class="roof-line" d="M132 234 L300 118 L468 234"/>
+    <path class="wall-line" d="M150 326 H450 M150 420 H450"/>
+    <rect x="296" y="92" width="8" height="34" fill="#171126"/><circle cx="300" cy="88" r="6" fill="#ecd29a"/>
+  </g>
+  <!-- 丸窓 -->
+  <ellipse class="win-glow round-glow" cx="300" cy="190" rx="34" ry="34"/>
+  <circle class="win round-win" cx="300" cy="190" r="19"/>
+  <path class="win-bar" d="M300 171 V209 M281 190 H319 M287 177 L313 203 M313 177 L287 203"/>
+  <circle cx="300" cy="190" r="19" fill="none" stroke="#c9a45c" stroke-width="2.4"/>
+  <!-- 窓10枚 -->
+  <ellipse class="win-glow w1" cx="116.0" cy="248.0" rx="45.0" ry="37.44"/>
+    <path class="win w1" d="M98 274 L98 240.0 Q116.0 211.2 134 240.0 L134 274 Z"/>
+    <path class="win-bar" d="M116.0 223 L116.0 274 M99 250.6 L133 250.6"/>
+    <rect class="win-sill" x="95" y="274" width="42" height="4" rx="2"/><ellipse class="win-glow w2" cx="484.0" cy="248.0" rx="45.0" ry="37.44"/>
+    <path class="win w2" d="M466 274 L466 240.0 Q484.0 211.2 502 240.0 L502 274 Z"/>
+    <path class="win-bar" d="M484.0 223 L484.0 274 M467 250.6 L501 250.6"/>
+    <rect class="win-sill" x="463" y="274" width="42" height="4" rx="2"/><ellipse class="win-glow w3" cx="207.0" cy="281.0" rx="42.5" ry="41.76"/>
+    <path class="win w3" d="M190 310 L190 269.0 Q207.0 241.8 224 269.0 L224 310 Z"/>
+    <path class="win-bar" d="M207.0 253 L207.0 310 M191 283.9 L223 283.9"/>
+    <rect class="win-sill" x="187" y="310" width="40" height="4" rx="2"/><ellipse class="win-glow w4" cx="393.0" cy="281.0" rx="42.5" ry="41.76"/>
+    <path class="win w4" d="M376 310 L376 269.0 Q393.0 241.8 410 269.0 L410 310 Z"/>
+    <path class="win-bar" d="M393.0 253 L393.0 310 M377 283.9 L409 283.9"/>
+    <rect class="win-sill" x="373" y="310" width="40" height="4" rx="2"/><ellipse class="win-glow w5" cx="116.0" cy="328.0" rx="45.0" ry="37.44"/>
+    <path class="win w5" d="M98 354 L98 320.0 Q116.0 291.2 134 320.0 L134 354 Z"/>
+    <path class="win-bar" d="M116.0 303 L116.0 354 M99 330.6 L133 330.6"/>
+    <rect class="win-sill" x="95" y="354" width="42" height="4" rx="2"/><ellipse class="win-glow w6" cx="484.0" cy="328.0" rx="45.0" ry="37.44"/>
+    <path class="win w6" d="M466 354 L466 320.0 Q484.0 291.2 502 320.0 L502 354 Z"/>
+    <path class="win-bar" d="M484.0 303 L484.0 354 M467 330.6 L501 330.6"/>
+    <rect class="win-sill" x="463" y="354" width="42" height="4" rx="2"/><ellipse class="win-glow w7" cx="207.0" cy="375.0" rx="42.5" ry="38.879999999999995"/>
+    <path class="win w7" d="M190 402 L190 365.0 Q207.0 337.8 224 365.0 L224 402 Z"/>
+    <path class="win-bar" d="M207.0 349 L207.0 402 M191 377.7 L223 377.7"/>
+    <rect class="win-sill" x="187" y="402" width="40" height="4" rx="2"/><ellipse class="win-glow w8" cx="393.0" cy="375.0" rx="42.5" ry="38.879999999999995"/>
+    <path class="win w8" d="M376 402 L376 365.0 Q393.0 337.8 410 365.0 L410 402 Z"/>
+    <path class="win-bar" d="M393.0 349 L393.0 402 M377 377.7 L409 377.7"/>
+    <rect class="win-sill" x="373" y="402" width="40" height="4" rx="2"/><ellipse class="win-glow w9" cx="116.0" cy="408.0" rx="45.0" ry="37.44"/>
+    <path class="win w9" d="M98 434 L98 400.0 Q116.0 371.2 134 400.0 L134 434 Z"/>
+    <path class="win-bar" d="M116.0 383 L116.0 434 M99 410.6 L133 410.6"/>
+    <rect class="win-sill" x="95" y="434" width="42" height="4" rx="2"/><ellipse class="win-glow w10" cx="484.0" cy="408.0" rx="45.0" ry="37.44"/>
+    <path class="win w10" d="M466 434 L466 400.0 Q484.0 371.2 502 400.0 L502 434 Z"/>
+    <path class="win-bar" d="M484.0 383 L484.0 434 M467 410.6 L501 410.6"/>
+    <rect class="win-sill" x="463" y="434" width="42" height="4" rx="2"/>
+  <!-- 扉の光・床の光 -->
+  <polygon class="floor-light" points="260,490 340,490 414,520 186,520" fill="url(#hero-floorlight)"/>
+  <path class="door-frame" d="M248 490 L248 352 Q300 306 352 352 L352 490 Z"/>
+  <path class="door-light" d="M258 490 L258 358 Q300 320 342 358 L342 490 Z" fill="url(#hero-doorlight)"/>
+  <!-- 扉上の銘板 -->
+  <g class="plaque">
+    <rect x="252" y="314" width="96" height="24" rx="3"/>
+    <text x="300" y="330" text-anchor="middle">おばけ研究所</text>
+  </g>
+  <!-- 両開きの扉（外側ヒンジ） -->
+  <g class="door door-l">
+    <path d="M258 490 L258 358 Q279 336 300 328 L300 490 Z"/>
+    <path class="door-panel" d="M268 478 L268 366 Q282 350 291 345 L291 478 Z"/>
+    <circle class="door-knob" cx="292" cy="432" r="4.6"/>
+  </g>
+  <g class="door door-r">
+    <path d="M342 490 L342 358 Q321 336 300 328 L300 490 Z"/>
+    <path class="door-panel" d="M332 478 L332 366 Q318 350 309 345 L309 478 Z"/>
+    <circle class="door-knob" cx="308" cy="432" r="4.6"/>
+  </g>
+  <path class="steps" d="M240 490 H360 M228 500 H372"/>
+  <!-- 門灯 -->
+  <g class="gate-lamp lamp-l">
+    <circle class="lamp-glow" cx="234" cy="404" r="26"/>
+    <rect class="lamp-post" x="231" y="414" width="6" height="76"/>
+    <path class="lamp-box" d="M224 414 L234 392 L244 414 Z"/>
+    <circle class="lamp-core" cx="234" cy="406" r="5.5"/>
+  </g>
+  <g class="gate-lamp lamp-r">
+    <circle class="lamp-glow" cx="366" cy="404" r="26"/>
+    <rect class="lamp-post" x="363" y="414" width="6" height="76"/>
+    <path class="lamp-box" d="M356 414 L366 392 L376 414 Z"/>
+    <circle class="lamp-core" cx="366" cy="406" r="5.5"/>
+  </g>
+  <!-- 柵 -->
+  <g class="fence"><rect x="12" y="464" width="4" height="28"/><rect x="38" y="464" width="4" height="28"/><rect x="64" y="464" width="4" height="28"/><rect x="90" y="464" width="4" height="28"/><rect x="116" y="464" width="4" height="28"/><rect x="142" y="464" width="4" height="28"/><rect x="168" y="464" width="4" height="28"/><rect x="194" y="464" width="4" height="28"/><rect x="220" y="464" width="4" height="28"/><rect x="366" y="464" width="4" height="28"/><rect x="392" y="464" width="4" height="28"/><rect x="418" y="464" width="4" height="28"/><rect x="444" y="464" width="4" height="28"/><rect x="470" y="464" width="4" height="28"/><rect x="496" y="464" width="4" height="28"/><rect x="522" y="464" width="4" height="28"/><rect x="548" y="464" width="4" height="28"/><rect x="574" y="464" width="4" height="28"/><rect x="0" y="472" width="244" height="4"/><rect x="356" y="472" width="244" height="4"/></g>
+</svg>
+      <div class="hero-title">
+        <h1 class="mincho">おばけ研究所</h1>
+        <div class="sub mincho">〜今月のシフト〜</div>
+      </div>
+    </div>
+    <button class="replay-btn" type="button" id="replayBtn">扉をもう一度開く</button>
+  </section>
 
   <main class="frame reveal" id="frame"></main>
 
@@ -391,6 +722,61 @@ h1{
   </div>
 </div>
 
+<script>
+(function(){
+  var overlay = document.getElementById("introOverlay");
+  var replayBtn = document.getElementById("replayBtn");
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var leaveTimer = null, doneTimer = null, skipTimer = null;
+  function clearTimers(){
+    [leaveTimer, doneTimer, skipTimer].forEach(function(t){ if(t) clearTimeout(t); });
+    leaveTimer = doneTimer = skipTimer = null;
+  }
+  function finish(){
+    clearTimers();
+    overlay.hidden = true;
+    overlay.classList.remove("playing","leaving","skipping");
+    document.body.classList.remove("intro-locked");
+    document.body.classList.add("page-revealed");
+  }
+  function schedule(leaveIn, doneIn){
+    clearTimers();
+    leaveTimer = setTimeout(function(){ overlay.classList.add("leaving"); }, Math.max(0, leaveIn));
+    doneTimer = setTimeout(finish, Math.max(0, doneIn));
+  }
+  function play(){
+    overlay.hidden = false;
+    overlay.classList.remove("playing","leaving","skipping");
+    void overlay.offsetWidth;
+    overlay.classList.add("playing");
+    document.body.classList.add("intro-locked");
+    document.body.classList.remove("page-revealed");
+    schedule(2150, 2850);
+  }
+  function skip(){
+    if(overlay.hidden || overlay.classList.contains("skipping")) return;
+    clearTimers();
+    overlay.classList.remove("leaving");
+    overlay.classList.add("skipping");
+    skipTimer = setTimeout(finish, 380);
+  }
+  overlay.addEventListener("click", skip);
+  overlay.addEventListener("keydown", function(e){
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); skip(); }
+  });
+  replayBtn.addEventListener("click", function(){
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    if(!reduced) play();
+  });
+  if(reduced){
+    finish();
+  }else{
+    var elapsed = performance.now();
+    if(elapsed >= 2850) finish();
+    else schedule(2150 - elapsed, 2850 - elapsed);
+  }
+})();
+</script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getFirestore, collection, addDoc, doc, setDoc, updateDoc, deleteDoc, deleteField, onSnapshot }
@@ -497,111 +883,6 @@ function portraitHTML(m){
     m.image ? `<img src="${esc(m.image)}" alt="${esc(m.name)}の立ち絵">` : ghostSVG(m.color)
   }</span>`;
 }
-
-/* ===== 館の入口 ===== */
-function mansionSVG(){
-  const stars = [[40,30],[90,55],[150,22],[220,44],[300,26],[380,50],[460,24],[540,42],[610,30],[120,80],[500,78],[330,66]]
-    .map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3===0?1.8:1.1}" fill="#f2ead8" opacity=".8"/>`).join("");
-  const win = (x,y,w,h,cls) => `
-    <ellipse class="win-glow ${cls}" cx="${x+w/2}" cy="${y+h/2}" rx="${w*1.15}" ry="${h*.95}" fill="#f6c453" opacity="0"/>
-    <path class="win ${cls}" d="M${x} ${y+h} L${x} ${y+w/2} Q${x+w/2} ${y-w*.28} ${x+w} ${y+w/2} L${x+w} ${y+h} Z" stroke="#c9a45c" stroke-width="1.6"/>
-    <path d="M${x+w/2} ${y+2} L${x+w/2} ${y+h} M${x} ${y+h*.55} L${x+w} ${y+h*.55}" stroke="#7d5f2a" stroke-width="1.3"/>`;
-  return `<svg viewBox="0 0 672 430" role="img" aria-label="夜のおばけ研究所">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#0b0820"/><stop offset=".6" stop-color="#1d1740"/><stop offset="1" stop-color="#241b38"/>
-      </linearGradient>
-      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#3a2f58"/><stop offset="1" stop-color="#211a33"/>
-      </linearGradient>
-      <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#171126"/><stop offset="1" stop-color="#2b2140"/>
-      </linearGradient>
-      <radialGradient id="doorlight" cx=".5" cy=".45" r=".65">
-        <stop offset="0" stop-color="#fff3cf"/><stop offset=".55" stop-color="#f6c453"/><stop offset="1" stop-color="#c97b2d"/>
-      </radialGradient>
-    </defs>
-    <rect width="672" height="430" fill="url(#sky)"/>
-    ${stars}
-    <circle cx="588" cy="62" r="30" fill="#f4ecd9"/>
-    <circle cx="576" cy="54" r="26" fill="#141033"/>
-    <ellipse cx="336" cy="418" rx="330" ry="26" fill="#0d0a18"/>
-    <!-- 左右の塔 -->
-    <g stroke="#0d0a18" stroke-width="2">
-      <rect x="96" y="170" width="86" height="238" fill="url(#wall)"/>
-      <rect x="490" y="170" width="86" height="238" fill="url(#wall)"/>
-      <path d="M84 176 L139 84 L194 176 Z" fill="url(#roof)"/>
-      <path d="M478 176 L533 84 L588 176 Z" fill="url(#roof)"/>
-      <rect x="136" y="58" width="5" height="34" fill="#c9a45c" stroke="none"/>
-      <rect x="530" y="58" width="5" height="34" fill="#c9a45c" stroke="none"/>
-      <circle cx="138" cy="54" r="5" fill="#ecd29a" stroke="none"/>
-      <circle cx="532" cy="54" r="5" fill="#ecd29a" stroke="none"/>
-    </g>
-    <!-- 本館 -->
-    <rect x="176" y="196" width="320" height="212" fill="url(#wall)" stroke="#0d0a18" stroke-width="2"/>
-    <path d="M156 202 L336 104 L516 202 Z" fill="url(#roof)" stroke="#0d0a18" stroke-width="2"/>
-    <path d="M156 202 L336 104 L516 202" fill="none" stroke="#c9a45c" stroke-width="2.4"/>
-    <circle cx="336" cy="156" r="17" fill="#241d3d" stroke="#c9a45c" stroke-width="2"/>
-    <path class="win w3" d="M336 142 L349 156 L336 170 L323 156 Z"/>
-    <!-- 窓 -->
-    ${win(122,214,34,58,"w1")}
-    ${win(516,214,34,58,"w2")}
-    ${win(216,238,36,62,"w4")}
-    ${win(420,238,36,62,"w5")}
-    ${win(122,306,34,54,"w4")}
-    ${win(516,306,34,54,"w1")}
-    <!-- 扉まわり -->
-    <path d="M282 408 L282 300 Q336 252 390 300 L390 408 Z" fill="#120d22" stroke="#c9a45c" stroke-width="2.6"/>
-    <path class="spill" d="M292 408 L292 306 Q336 266 380 306 L380 408 Z" fill="url(#doorlight)"/>
-    <polygon class="spill" points="292,408 380,408 452,430 220,430" fill="#f6c453" opacity="0"/>
-    <g class="door-l">
-      <path d="M292 408 L292 306 Q314 282 336 272 L336 408 Z" fill="#2e1f14" stroke="#c9a45c" stroke-width="1.8"/>
-      <path d="M302 398 L302 316 Q316 298 327 291 L327 398 Z" fill="none" stroke="#7d5f2a" stroke-width="1.4"/>
-      <circle cx="328" cy="352" r="4.5" fill="#ecd29a"/>
-    </g>
-    <g class="door-r">
-      <path d="M380 408 L380 306 Q358 282 336 272 L336 408 Z" fill="#2e1f14" stroke="#c9a45c" stroke-width="1.8"/>
-      <path d="M370 398 L370 316 Q356 298 345 291 L345 398 Z" fill="none" stroke="#7d5f2a" stroke-width="1.4"/>
-      <circle cx="344" cy="352" r="4.5" fill="#ecd29a"/>
-    </g>
-    <!-- 門灯・柵・木 -->
-    <g fill="#0d0a18">
-      <path d="M40 408 Q52 330 34 268 Q66 320 62 408 Z"/>
-      <path d="M632 408 Q620 330 638 268 Q606 320 610 408 Z"/>
-    </g>
-    <g stroke="#4a3d63" stroke-width="3">
-      <path d="M0 404 L252 404 M420 404 L672 404"/>
-    </g>
-    <g fill="#4a3d63">${Array.from({length:9},(_,i)=>`<rect x="${14+i*28}" y="382" width="4" height="26"/>`).join("")}
-    ${Array.from({length:9},(_,i)=>`<rect x="${428+i*28}" y="382" width="4" height="26"/>`).join("")}</g>
-    <circle class="win-glow w2" cx="262" cy="330" r="17" fill="#f6c453" opacity="0"/>
-    <circle class="win-glow w5" cx="410" cy="330" r="17" fill="#f6c453" opacity="0"/>
-    <circle cx="262" cy="330" r="6" fill="#f6c453"/><circle cx="410" cy="330" r="6" fill="#f6c453"/>
-    <rect x="259" y="336" width="6" height="68" fill="#171126"/><rect x="407" y="336" width="6" height="68" fill="#171126"/>
-  </svg>
-  <div class="entrance-title">
-    <h1 class="mincho">おばけ研究所</h1>
-    <div class="sub mincho">〜今月のシフト〜</div>
-  </div>`;
-}
-function renderEntrance(){ $("entrance").innerHTML = mansionSVG(); }
-let introTimer = null;
-function finishIntro(){
-  document.body.classList.remove("intro-playing");
-  document.body.classList.add("intro-done");
-  if(introTimer){ clearTimeout(introTimer); introTimer = null; }
-}
-function playIntro(){
-  document.body.classList.remove("intro-done","intro-playing");
-  void document.body.offsetWidth;
-  document.body.classList.add("intro-playing");
-  if(introTimer) clearTimeout(introTimer);
-  introTimer = setTimeout(finishIntro, 4100);
-}
-$("entrance").addEventListener("click", finishIntro);
-$("replayBtn").addEventListener("click", playIntro);
-if(matchMedia("(prefers-reduced-motion: reduce)").matches) finishIntro();
-else introTimer = setTimeout(finishIntro, 4100);
 
 /* ===== 額縁内 ===== */
 function renderFrame(){

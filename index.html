@@ -762,9 +762,7 @@ body.char-detail-open{overflow:hidden}
     </div>
   </section>
 
-  <main class="frame reveal" id="frame"></main>
-
-  <section class="settings reveal">
+  <section class="settings frame reveal">
     <h2 class="mincho">設定資料室</h2>
     <div class="divider"></div>
     <div id="settingsArea"></div>
@@ -1066,6 +1064,8 @@ function renderSettings(){
     ? `<p class="lore-body">${esc(settings.about)}</p>`
     : `<p class="lore-body empty">館のことや世界観は、まだ書かれていません。「編集」から書き始められます。</p>`;
   area.innerHTML = `
+    <span class="corner tl">${cornerSVG()}</span><span class="corner tr">${cornerSVG()}</span>
+    <span class="corner bl">${cornerSVG()}</span><span class="corner br">${cornerSVG()}</span>
     <div class="lore-card">
       <div class="lore-head">
         <h3 class="mincho">研究所について</h3>
@@ -1260,7 +1260,7 @@ function renderUpcoming(){
     openDay(e.date);
   });
 }
-function renderAll(){ renderFrame(); renderSettings(); renderUpcoming(); renderVotes(); renderCalendar(); }
+function renderAll(){ renderSettings(); renderUpcoming(); renderVotes(); renderCalendar(); }
 
 /* ===== Firestore 購読 ===== */
 onSnapshot(collection(db, "events"), snap => {

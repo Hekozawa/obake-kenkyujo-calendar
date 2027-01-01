@@ -366,23 +366,61 @@ body.page-revealed .cal-section.reveal{transition-delay:.28s}
   .mansion-svg .star,.mansion-svg .lamp-glow,.candle .flame{animation:none!important}
 }
 
-/* ===== 設定資料室 ===== */
-.settings{margin-top:34px}
-.settings h2,.cal-section h2{margin:0;text-align:center;font-weight:700;font-size:20px;letter-spacing:.25em;text-indent:.25em;color:#ecd29a;
-  text-shadow:0 0 16px rgba(236,210,154,.4),0 2px 4px rgba(0,0,0,.6)}
-.setting-card{background:rgba(33,26,51,.85);border:1px solid #4a3d63;border-radius:8px;padding:14px;margin-top:12px}
-.setting-card h3{margin:0 0 10px;font-size:15px;letter-spacing:.1em;color:#ecd29a}
-.setting-card.char{border-left:3px solid var(--c)}
-.setting-card textarea{width:100%;font:inherit;font-size:14px;line-height:1.7;color:#f2ead8;background:#171126;
-  border:1px solid #4a3d63;border-radius:6px;padding:10px 12px;outline:none;resize:vertical;color-scheme:dark}
-.setting-card textarea:focus{border-color:#c9a45c}
-.setting-actions{display:flex;align-items:center;gap:12px;margin-top:10px}
-.setting-save{font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:#241a08;background:#c9a45c;
-  border:none;border-radius:999px;padding:8px 22px;letter-spacing:.08em}
-.setting-save:active{transform:scale(.97)}
-.setting-save:disabled{opacity:.55}
-.setting-status{font-size:12px;color:#9a8c6d}
-.cal-section{margin-top:36px}
+/* ===== 設定資料室（スペース版と同じ形） ===== */
+let aboutEditing = false;
+function renderSettings(){
+  if(aboutEditing) return;
+  const area = $("settingsArea");
+  const aboutBody = settings.about
+    ? `<p class="lore-body">${esc(settings.about)}</p>`
+    : `<p class="lore-body empty">館のことや世界観は、まだ書かれていません。「編集」から書き始められます。</p>`;
+  area.innerHTML = `
+    <div class="lore-card">
+      <div class="lore-head">
+        <h3 class="mincho">研究所について</h3>
+        <button class="lore-edit" type="button" id="aboutEdit">編集</button>
+      </div>
+      <div id="aboutView">${aboutBody}</div>
+    </div>
+    <p class="settings-hint">アイコンをタップすると、キャラクターと詳しい説明が出ます。文章のほうをタップすると設定を編集できます</p>
+    ${members.map((m,i)=>`
+    <div class="member-card" style="--c:${esc(m.color)}">
+      <button class="member-icon" type="button" data-detail="${i}" aria-label="${esc(m.name)}の詳しい説明を見る">${portraitHTML(m)}</button>
+      <button class="member-text" type="button" data-edit-member="${i}" aria-label="${esc(m.name)}の設定を編集">
+        <span class="m-name mincho">${esc(m.name)}</span>
+        ${settings.chars[i]
+          ? `<span class="m-profile">${esc(settings.chars[i])}</span>`
+          : `<span class="m-profile empty">設定はまだ書かれていません。タップして書く。</span>`}
+      </button>
+    </div>`).join("")}`;
+  area.querySelectorAll("[data-detail]").forEach(b =>
+    b.onclick = () => openCharDetail(Number(b.dataset.detail)));
+  area.querySelectorAll("[data-edit-member]").forEach(b =>
+    b.onclick = () => openMember(Number(b.dataset.editMember)));
+  $("aboutEdit").onclick = () => {
+    aboutEditing = true;
+    $("aboutEdit").hidden = true;
+    $("aboutView").innerHTML = `
+      <textarea id="aboutText" rows="6" maxlength="2000" placeholder="館のこと、世界観、三姉妹の暮らしなど。決まっている設定をここに。">${esc(settings.about)}</textarea>
+      <div class="setting-actions">
+        <button class="setting-save" type="button" id="aboutSave">保存する</button>
+        <button class="lore-edit" type="button" id="aboutCancel">やめる</button>
+        <span class="setting-status" id="aboutStatus"></span>
+      </div>`;
+    $("aboutCancel").onclick = () => { aboutEditing = false; renderSettings(); };
+    $("aboutSave").onclick = async ev => {
+      const btn = ev.currentTarget, status = $("aboutStatus");
+      btn.disabled = true; status.textContent = "保存しています…";
+      try{
+        await setDoc(doc(db,"events","__settings_about"),{kind:"settings",text:$("aboutText").value});
+        aboutEditing = false;
+      }catch(err){
+        console.error(err); status.textContent = "保存できませんでした。通信状態を確認してください。";
+        btn.disabled = false;
+      }
+    };
+  };
+}
 
 /* ===== 撮影日の○×投票 ===== */
 .votes{margin-top:34px}
@@ -823,6 +861,8 @@ body.char-detail-open{overflow:hidden}
         <label class="file-pill" for="mImage">立ち絵の画像を選ぶ</label>
         <button class="remove-img" type="button" id="mClearImg" hidden>画像を外す</button>
         <input type="file" id="mImage" accept="image/png,image/jpeg,image/webp" hidden>
+        <label class="f-label" for="mProfile">設定メモ</label>
+        <textarea id="mProfile" rows="5" maxlength="1000" placeholder="性格、好きなもの、口癖、担当、決まっている設定など" style="width:100%;font:inherit;font-size:14px;line-height:1.7;color:#f2ead8;background:#171126;border:1px solid #4a3d63;border-radius:6px;padding:10px 12px;outline:none;resize:vertical;color-scheme:dark;box-sizing:border-box"></textarea>
         <p class="member-note">背景が暗い画像や透過PNGだと、額縁の中で綺麗に見えます。</p>
         <div class="err" id="mErr"></div>
       </form>
@@ -1458,6 +1498,7 @@ function openMember(i){
   const m = members[i];
   memberColor = m.color; memberImage = m.image || "";
   $("mName").value = m.name;
+  $("mProfile").value = settings.chars[i] || "";
   $("mImage").value = "";
   $("mErr").textContent = "";
   $("swatches").innerHTML = SWATCHES.map(c =>
@@ -1519,6 +1560,9 @@ $("mSave").onclick = async () => {
   try{
     await setDoc(doc(db,"events",`__member_${memberIndex}`), {
       kind:"member", name, color:memberColor, image:memberImage,
+    });
+    await setDoc(doc(db,"events",`__settings_char_${memberIndex}`), {
+      kind:"settings", text:$("mProfile").value,
     });
     closeMember();
   }catch(err){

@@ -366,61 +366,32 @@ body.page-revealed .cal-section.reveal{transition-delay:.28s}
   .mansion-svg .star,.mansion-svg .lamp-glow,.candle .flame{animation:none!important}
 }
 
-/* ===== 設定資料室（スペース版と同じ形） ===== */
-let aboutEditing = false;
-function renderSettings(){
-  if(aboutEditing) return;
-  const area = $("settingsArea");
-  const aboutBody = settings.about
-    ? `<p class="lore-body">${esc(settings.about)}</p>`
-    : `<p class="lore-body empty">館のことや世界観は、まだ書かれていません。「編集」から書き始められます。</p>`;
-  area.innerHTML = `
-    <div class="lore-card">
-      <div class="lore-head">
-        <h3 class="mincho">研究所について</h3>
-        <button class="lore-edit" type="button" id="aboutEdit">編集</button>
-      </div>
-      <div id="aboutView">${aboutBody}</div>
-    </div>
-    <p class="settings-hint">アイコンをタップすると、キャラクターと詳しい説明が出ます。文章のほうをタップすると設定を編集できます</p>
-    ${members.map((m,i)=>`
-    <div class="member-card" style="--c:${esc(m.color)}">
-      <button class="member-icon" type="button" data-detail="${i}" aria-label="${esc(m.name)}の詳しい説明を見る">${portraitHTML(m)}</button>
-      <button class="member-text" type="button" data-edit-member="${i}" aria-label="${esc(m.name)}の設定を編集">
-        <span class="m-name mincho">${esc(m.name)}</span>
-        ${settings.chars[i]
-          ? `<span class="m-profile">${esc(settings.chars[i])}</span>`
-          : `<span class="m-profile empty">設定はまだ書かれていません。タップして書く。</span>`}
-      </button>
-    </div>`).join("")}`;
-  area.querySelectorAll("[data-detail]").forEach(b =>
-    b.onclick = () => openCharDetail(Number(b.dataset.detail)));
-  area.querySelectorAll("[data-edit-member]").forEach(b =>
-    b.onclick = () => openMember(Number(b.dataset.editMember)));
-  $("aboutEdit").onclick = () => {
-    aboutEditing = true;
-    $("aboutEdit").hidden = true;
-    $("aboutView").innerHTML = `
-      <textarea id="aboutText" rows="6" maxlength="2000" placeholder="館のこと、世界観、三姉妹の暮らしなど。決まっている設定をここに。">${esc(settings.about)}</textarea>
-      <div class="setting-actions">
-        <button class="setting-save" type="button" id="aboutSave">保存する</button>
-        <button class="lore-edit" type="button" id="aboutCancel">やめる</button>
-        <span class="setting-status" id="aboutStatus"></span>
-      </div>`;
-    $("aboutCancel").onclick = () => { aboutEditing = false; renderSettings(); };
-    $("aboutSave").onclick = async ev => {
-      const btn = ev.currentTarget, status = $("aboutStatus");
-      btn.disabled = true; status.textContent = "保存しています…";
-      try{
-        await setDoc(doc(db,"events","__settings_about"),{kind:"settings",text:$("aboutText").value});
-        aboutEditing = false;
-      }catch(err){
-        console.error(err); status.textContent = "保存できませんでした。通信状態を確認してください。";
-        btn.disabled = false;
-      }
-    };
-  };
-}
+/* ===== 設定資料室 ===== */
+.settings{margin-top:34px}
+.settings h2,.cal-section h2{margin:0;text-align:center;font-weight:700;font-size:20px;letter-spacing:.25em;text-indent:.25em;color:#ecd29a;
+  text-shadow:0 0 16px rgba(236,210,154,.4),0 2px 4px rgba(0,0,0,.6)}
+.setting-actions{display:flex;align-items:center;gap:12px;margin-top:10px}
+.setting-save{font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:#241a08;background:#c9a45c;
+  border:none;border-radius:999px;padding:8px 22px;letter-spacing:.08em}
+.setting-save:active{transform:scale(.97)}
+.setting-save:disabled{opacity:.55}
+.setting-status{font-size:12px;color:#9a8c6d}
+.lore-card{background:rgba(33,26,51,.85);border:1px solid #c9a45c;border-radius:14px;padding:18px;margin-top:14px}
+.lore-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lore-head h3{margin:0;font-size:19px;letter-spacing:.08em;color:#ecd29a}
+.lore-edit{font:inherit;font-size:13px;cursor:pointer;color:#ecd29a;background:transparent;border:1px solid #c9a45c;border-radius:999px;padding:7px 18px}
+.lore-body{margin:12px 0 0;font-size:14px;line-height:1.9;color:#d8cdb2;white-space:pre-wrap;word-break:break-word}
+.lore-body.empty{color:#9a8c6d}
+.lore-card textarea{width:100%;font:inherit;font-size:14px;line-height:1.7;color:#f2ead8;background:#171126;border:1px solid #4a3d63;border-radius:6px;padding:10px 12px;outline:none;resize:vertical;color-scheme:dark;margin-top:12px;box-sizing:border-box}
+.settings-hint{text-align:center;font-size:12px;color:#9a8c6d;line-height:1.8;margin:16px 4px 2px}
+.member-card{display:flex;gap:16px;align-items:stretch;background:rgba(33,26,51,.85);border:1.5px solid var(--c);border-radius:14px;padding:16px;margin-top:12px}
+.member-icon{flex:none;width:64px;background:none;border:none;padding:0;cursor:pointer}
+.member-icon .portrait{width:64px}
+.member-text{flex:1;min-width:0;background:none;border:none;padding:2px 0;text-align:left;cursor:pointer;font:inherit}
+.member-text .m-name{display:block;font-size:19px;letter-spacing:.08em;color:var(--c)}
+.member-text .m-profile{display:block;margin-top:10px;font-size:14px;line-height:1.9;color:#d8cdb2;white-space:pre-wrap;word-break:break-word}
+.member-text .m-profile.empty{color:#9a8c6d}
+.cal-section{margin-top:36px}
 
 /* ===== 撮影日の○×投票 ===== */
 .votes{margin-top:34px}
@@ -1086,50 +1057,62 @@ function renderCalendar(){
     b.onclick = () => openDay(b.dataset.date));
 }
 
-/* ===== 設定資料室 ===== */
-function settingCard(key,title,value,color,placeholder){
-  return `<div class="setting-card ${color?"char":""}" ${color?`style="--c:${esc(color)}"`:""}>
-    <h3 class="mincho">${esc(title)}</h3>
-    <textarea id="set-${key}" rows="4" maxlength="4000" placeholder="${esc(placeholder)}">${esc(value)}</textarea>
-    <div class="setting-actions">
-      <button class="setting-save" type="button" data-save-setting="${key}">保存する</button>
-      <span class="setting-status" id="set-status-${key}"></span>
-    </div>
-  </div>`;
-}
+/* ===== 設定資料室（スペース版と同じ形） ===== */
+let aboutEditing = false;
 function renderSettings(){
+  if(aboutEditing) return;
   const area = $("settingsArea");
-  const cards = [
-    ["about","研究所について",settings.about,"","研究所の世界観、配信の方針、三姉妹の関係など"],
-    ...members.map((m,i)=>[`char${i}`,`${m.name} の設定`,settings.chars[i],m.color,`${m.name}の性格、口調、好きなもの、設定メモなど`]),
-  ];
-  if(!area.children.length){
-    area.innerHTML = cards.map(c=>settingCard(...c)).join("");
-    cards.forEach(([key])=>{
-      const ta = $(`set-${key}`);
-      ta.addEventListener("input",()=>{ settingDirty.add(key); $(`set-status-${key}`).textContent="未保存の変更があります"; });
-      area.querySelector(`[data-save-setting="${key}"]`).onclick = async ev => {
-        const btn = ev.currentTarget, status = $(`set-status-${key}`);
-        btn.disabled = true; status.textContent = "保存しています…";
-        const docId = key==="about" ? "__settings_about" : `__settings_char_${key.slice(4)}`;
-        try{
-          await setDoc(doc(db,"events",docId),{kind:"settings",text:ta.value});
-          settingDirty.delete(key); status.textContent = "保存しました。全員に反映されます。";
-        }catch(err){
-          console.error(err); status.textContent = "保存できませんでした。通信状態を確認してください。";
-        }finally{ btn.disabled = false; }
-      };
-    });
-    return;
-  }
-  cards.forEach(([key,title,value])=>{
-    const ta = $(`set-${key}`);
-    if(!ta) return;
-    const h = ta.closest(".setting-card")?.querySelector("h3");
-    if(h) h.textContent = title;
-    if(document.activeElement !== ta && !settingDirty.has(key)) ta.value = value;
-  });
+  const aboutBody = settings.about
+    ? `<p class="lore-body">${esc(settings.about)}</p>`
+    : `<p class="lore-body empty">館のことや世界観は、まだ書かれていません。「編集」から書き始められます。</p>`;
+  area.innerHTML = `
+    <div class="lore-card">
+      <div class="lore-head">
+        <h3 class="mincho">研究所について</h3>
+        <button class="lore-edit" type="button" id="aboutEdit">編集</button>
+      </div>
+      <div id="aboutView">${aboutBody}</div>
+    </div>
+    <p class="settings-hint">アイコンをタップすると、キャラクターと詳しい説明が出ます。文章のほうをタップすると設定を編集できます</p>
+    ${members.map((m,i)=>`
+    <div class="member-card" style="--c:${esc(m.color)}">
+      <button class="member-icon" type="button" data-detail="${i}" aria-label="${esc(m.name)}の詳しい説明を見る">${portraitHTML(m)}</button>
+      <button class="member-text" type="button" data-edit-member="${i}" aria-label="${esc(m.name)}の設定を編集">
+        <span class="m-name mincho">${esc(m.name)}</span>
+        ${settings.chars[i]
+          ? `<span class="m-profile">${esc(settings.chars[i])}</span>`
+          : `<span class="m-profile empty">設定はまだ書かれていません。タップして書く。</span>`}
+      </button>
+    </div>`).join("")}`;
+  area.querySelectorAll("[data-detail]").forEach(b =>
+    b.onclick = () => openCharDetail(Number(b.dataset.detail)));
+  area.querySelectorAll("[data-edit-member]").forEach(b =>
+    b.onclick = () => openMember(Number(b.dataset.editMember)));
+  $("aboutEdit").onclick = () => {
+    aboutEditing = true;
+    $("aboutEdit").hidden = true;
+    $("aboutView").innerHTML = `
+      <textarea id="aboutText" rows="6" maxlength="2000" placeholder="館のこと、世界観、三姉妹の暮らしなど。決まっている設定をここに。">${esc(settings.about)}</textarea>
+      <div class="setting-actions">
+        <button class="setting-save" type="button" id="aboutSave">保存する</button>
+        <button class="lore-edit" type="button" id="aboutCancel">やめる</button>
+        <span class="setting-status" id="aboutStatus"></span>
+      </div>`;
+    $("aboutCancel").onclick = () => { aboutEditing = false; renderSettings(); };
+    $("aboutSave").onclick = async ev => {
+      const btn = ev.currentTarget, status = $("aboutStatus");
+      btn.disabled = true; status.textContent = "保存しています…";
+      try{
+        await setDoc(doc(db,"events","__settings_about"),{kind:"settings",text:$("aboutText").value});
+        aboutEditing = false;
+      }catch(err){
+        console.error(err); status.textContent = "保存できませんでした。通信状態を確認してください。";
+        btn.disabled = false;
+      }
+    };
+  };
 }
+
 
 /* ===== 撮影日の○×投票 ===== */
 /* 保存は events コレクション内の特別ドキュメント __vote_YYYY-MM-DD（kind:"vote"）。
